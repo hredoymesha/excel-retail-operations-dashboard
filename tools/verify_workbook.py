@@ -135,7 +135,7 @@ def verify(label: str, selections: dict, data: dict, t: dict, monthly: pd.DataFr
             C.num(f"Days of cover {sku}", wc, r.cover, 1e-6)
         C.num(f"Inventory turns {sku}", V("Inventory", m0 + i, 17), r.turns, 1e-6)
         C.num(f"GMROI {sku}", V("Inventory", m0 + i, 18), r.gmroi, 1e-6)
-        C.num(f"Overstock cost {sku}", V("Inventory", m0 + i, 20), r.overstock_cost, 1e-4)
+        C.num(f"Holding cost {sku}", V("Inventory", m0 + i, 20), r.overstock_cost, 1e-4)
         C.text(f"Stock status {sku}", V("Inventory", m0 + i, 23), r.status)
         C.num(f"Suggested order qty {sku}", V("Inventory", m0 + i, 24), r.qty, 0)
     counts = inv.groupby(["abc", "xyz"]).size()

@@ -129,7 +129,7 @@ all_selected,Economic order quantity SKU-2001,68.0,68.0,0.0,0.0,True
 all_selected,Days of cover SKU-2001,67.4160447761194,67.4160447761194,0.0,1e-06,True
 all_selected,Inventory turns SKU-2001,12.826899128269,12.826899128268991,8.881784197001252e-15,1e-06,True
 all_selected,GMROI SKU-2001,6.92320378351776,6.923203783517755,5.329070518200751e-15,1e-06,True
-all_selected,Overstock cost SKU-2001,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2001,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2001,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2001,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2002,9289.56,9289.56,0.0,0.01,True
@@ -143,7 +143,7 @@ all_selected,Economic order quantity SKU-2002,24.0,24.0,0.0,0.0,True
 all_selected,Days of cover SKU-2002,311.909090909091,311.90909090909093,5.684341886080802e-14,1e-06,True
 all_selected,Inventory turns SKU-2002,1.57339531557304,1.5733953155730378,2.220446049250313e-15,1e-06,True
 all_selected,GMROI SKU-2002,0.671402843228316,0.6714028432283158,2.220446049250313e-16,1e-06,True
-all_selected,Overstock cost SKU-2002,633.067486583285,633.0674865832847,3.410605131648481e-13,0.0001,True
+all_selected,Holding cost SKU-2002,633.067486583285,633.0674865832847,3.410605131648481e-13,0.0001,True
 all_selected,Stock status SKU-2002,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2002,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2003,17379.13,17379.13,0.0,0.01,True
@@ -157,7 +157,7 @@ all_selected,Economic order quantity SKU-2003,144.0,144.0,0.0,0.0,True
 all_selected,Days of cover SKU-2003,49.0790960451977,49.079096045197744,4.263256414560601e-14,1e-06,True
 all_selected,Inventory turns SKU-2003,11.4005060276827,11.400506027682693,7.105427357601002e-15,1e-06,True
 all_selected,GMROI SKU-2003,7.83046025502777,7.830460255027773,2.6645352591003757e-15,1e-06,True
-all_selected,Overstock cost SKU-2003,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2003,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2003,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2003,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2004,0.0,0.0,0.0,0.01,True
@@ -170,7 +170,7 @@ all_selected,Reorder point SKU-2004,0.0,0.0,0.0,1e-06,True
 all_selected,Economic order quantity SKU-2004,12.0,12.0,0.0,0.0,True
 all_selected,Inventory turns SKU-2004,0.0,0.0,0.0,1e-06,True
 all_selected,GMROI SKU-2004,0.0,0.0,0.0,1e-06,True
-all_selected,Overstock cost SKU-2004,335.709,335.70899999999995,5.684341886080802e-14,0.0001,True
+all_selected,Holding cost SKU-2004,335.709,335.70899999999995,5.684341886080802e-14,0.0001,True
 all_selected,Stock status SKU-2004,Obsolete stock,Obsolete stock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2004,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2005,10940.86,10940.86,0.0,0.01,True
@@ -184,7 +184,7 @@ all_selected,Economic order quantity SKU-2005,96.0,96.0,0.0,0.0,True
 all_selected,Days of cover SKU-2005,17.9141104294479,17.914110429447852,4.618527782440651e-14,1e-06,True
 all_selected,Inventory turns SKU-2005,5.5548260013132,5.554826001313197,2.6645352591003757e-15,1e-06,True
 all_selected,GMROI SKU-2005,3.79293684219969,3.792936842199696,5.773159728050814e-15,1e-06,True
-all_selected,Overstock cost SKU-2005,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2005,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2005,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2005,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2006,18660.63,18660.63,0.0,0.01,True
@@ -198,7 +198,7 @@ all_selected,Economic order quantity SKU-2006,24.0,24.0,0.0,0.0,True
 all_selected,Days of cover SKU-2006,131.137724550898,131.1377245508982,1.9895196601282805e-13,1e-06,True
 all_selected,Inventory turns SKU-2006,1.75677347519485,1.7567734751948536,3.552713678800501e-15,1e-06,True
 all_selected,GMROI SKU-2006,0.583446238433877,0.5834462384338766,4.440892098500626e-16,1e-06,True
-all_selected,Overstock cost SKU-2006,9.2808354019245,9.280835401924344,1.5631940186722204e-13,0.0001,True
+all_selected,Holding cost SKU-2006,9.2808354019245,9.280835401924344,1.5631940186722204e-13,0.0001,True
 all_selected,Stock status SKU-2006,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2006,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2007,36182.83,36182.83,0.0,0.01,True
@@ -212,7 +212,7 @@ all_selected,Economic order quantity SKU-2007,72.0,72.0,0.0,0.0,True
 all_selected,Days of cover SKU-2007,256.606060606061,256.6060606060606,3.979039320256561e-13,1e-06,True
 all_selected,Inventory turns SKU-2007,1.63376616878081,1.6337661687808052,4.884981308350689e-15,1e-06,True
 all_selected,GMROI SKU-2007,0.846432012206721,0.8464320122067206,4.440892098500626e-16,1e-06,True
-all_selected,Overstock cost SKU-2007,1946.50318180362,1946.5031818036175,2.5011104298755527e-12,0.0001,True
+all_selected,Holding cost SKU-2007,1946.50318180362,1946.5031818036175,2.5011104298755527e-12,0.0001,True
 all_selected,Stock status SKU-2007,Obsolete stock,Obsolete stock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2007,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2008,27911.82,27911.82,0.0,0.01,True
@@ -226,7 +226,7 @@ all_selected,Economic order quantity SKU-2008,96.0,96.0,0.0,0.0,True
 all_selected,Days of cover SKU-2008,27.018156424581,27.018156424581008,7.105427357601002e-15,1e-06,True
 all_selected,Inventory turns SKU-2008,10.8528428093646,10.852842809364551,4.796163466380676e-14,1e-06,True
 all_selected,GMROI SKU-2008,12.8884004667985,12.888400466798453,4.618527782440651e-14,1e-06,True
-all_selected,Overstock cost SKU-2008,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2008,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2008,Reorder now,Reorder now,0.0,0.0,True
 all_selected,Suggested order qty SKU-2008,120.0,120.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2009,29040.87,29040.870000000003,3.637978807091713e-12,0.01,True
@@ -240,7 +240,7 @@ all_selected,Economic order quantity SKU-2009,36.0,36.0,0.0,0.0,True
 all_selected,Days of cover SKU-2009,6.48888888888889,6.488888888888889,8.881784197001252e-16,1e-06,True
 all_selected,Inventory turns SKU-2009,5.84534731323722,5.845347313237221,1.7763568394002505e-15,1e-06,True
 all_selected,GMROI SKU-2009,7.55892406250801,7.558924062508006,3.552713678800501e-15,1e-06,True
-all_selected,Overstock cost SKU-2009,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2009,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2009,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2009,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2010,29569.92,29569.92,0.0,0.01,True
@@ -254,7 +254,7 @@ all_selected,Economic order quantity SKU-2010,288.0,288.0,0.0,0.0,True
 all_selected,Days of cover SKU-2010,13.9064819396338,13.906481939633844,4.440892098500626e-14,1e-06,True
 all_selected,Inventory turns SKU-2010,9.47559709241952,9.475597092419523,3.552713678800501e-15,1e-06,True
 all_selected,GMROI SKU-2010,16.0701962634101,16.070196263410068,3.197442310920451e-14,1e-06,True
-all_selected,Overstock cost SKU-2010,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2010,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2010,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2010,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2011,39746.37,39746.37,0.0,0.01,True
@@ -268,7 +268,7 @@ all_selected,Economic order quantity SKU-2011,60.0,60.0,0.0,0.0,True
 all_selected,Days of cover SKU-2011,26.1247443762781,26.12474437627812,1.7763568394002505e-14,1e-06,True
 all_selected,Inventory turns SKU-2011,8.99122807017544,8.991228070175438,1.7763568394002505e-15,1e-06,True
 all_selected,GMROI SKU-2011,11.1662826500353,11.166282650035278,2.1316282072803006e-14,1e-06,True
-all_selected,Overstock cost SKU-2011,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2011,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2011,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2011,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2012,33357.17,33357.17,0.0,0.01,True
@@ -282,7 +282,7 @@ all_selected,Economic order quantity SKU-2012,84.0,84.0,0.0,0.0,True
 all_selected,Days of cover SKU-2012,20.6958762886598,20.695876288659797,3.552713678800501e-15,1e-06,True
 all_selected,Inventory turns SKU-2012,6.41888165876255,6.418881658762546,4.440892098500626e-15,1e-06,True
 all_selected,GMROI SKU-2012,9.62544619256626,9.625446192566256,3.552713678800501e-15,1e-06,True
-all_selected,Overstock cost SKU-2012,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2012,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2012,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2012,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2013,7446.64,7446.64,0.0,0.01,True
@@ -296,7 +296,7 @@ all_selected,Economic order quantity SKU-2013,48.0,48.0,0.0,0.0,True
 all_selected,Days of cover SKU-2013,431.363636363636,431.3636363636364,3.979039320256561e-13,1e-06,True
 all_selected,Inventory turns SKU-2013,0.809647831502661,0.8096478315026611,1.1102230246251565e-16,1e-06,True
 all_selected,GMROI SKU-2013,1.22225238856002,1.2222523885600152,4.884981308350689e-15,1e-06,True
-all_selected,Overstock cost SKU-2013,333.795410943293,333.7954109432927,2.8421709430404007e-13,0.0001,True
+all_selected,Holding cost SKU-2013,333.795410943293,333.7954109432927,2.8421709430404007e-13,0.0001,True
 all_selected,Stock status SKU-2013,Obsolete stock,Obsolete stock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2013,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2014,12111.47,12111.47,0.0,0.01,True
@@ -310,7 +310,7 @@ all_selected,Economic order quantity SKU-2014,240.0,240.0,0.0,0.0,True
 all_selected,Days of cover SKU-2014,0.0,0.0,0.0,1e-06,True
 all_selected,Inventory turns SKU-2014,7.28935224747906,7.289352247479064,3.552713678800501e-15,1e-06,True
 all_selected,GMROI SKU-2014,12.4623930664948,12.462393066494798,1.7763568394002505e-15,1e-06,True
-all_selected,Overstock cost SKU-2014,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2014,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2014,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2014,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2015,27179.68,27179.68,0.0,0.01,True
@@ -324,7 +324,7 @@ all_selected,Economic order quantity SKU-2015,108.0,108.0,0.0,0.0,True
 all_selected,Days of cover SKU-2015,36.7625899280576,36.76258992805755,4.973799150320701e-14,1e-06,True
 all_selected,Inventory turns SKU-2015,9.34046760497848,9.34046760497848,0.0,1e-06,True
 all_selected,GMROI SKU-2015,8.02104127226737,8.02104127226737,0.0,1e-06,True
-all_selected,Overstock cost SKU-2015,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2015,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2015,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2015,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2016,19369.5,19369.5,0.0,0.01,True
@@ -338,7 +338,7 @@ all_selected,Economic order quantity SKU-2016,108.0,108.0,0.0,0.0,True
 all_selected,Days of cover SKU-2016,19.1574585635359,19.15745856353591,1.0658141036401503e-14,1e-06,True
 all_selected,Inventory turns SKU-2016,9.60372302919194,9.603723029191935,5.329070518200751e-15,1e-06,True
 all_selected,GMROI SKU-2016,8.60668452968552,8.606684529685518,1.7763568394002505e-15,1e-06,True
-all_selected,Overstock cost SKU-2016,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2016,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2016,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2016,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2017,3202.55,3202.55,0.0,0.01,True
@@ -352,7 +352,7 @@ all_selected,Economic order quantity SKU-2017,28.0,28.0,0.0,0.0,True
 all_selected,Days of cover SKU-2017,199.090909090909,199.0909090909091,8.526512829121202e-14,1e-06,True
 all_selected,Inventory turns SKU-2017,2.1505376344086,2.1505376344086016,1.7763568394002505e-15,1e-06,True
 all_selected,GMROI SKU-2017,2.27676742793006,2.2767674279300594,4.440892098500626e-16,1e-06,True
-all_selected,Overstock cost SKU-2017,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2017,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2017,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2017,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2018,42903.29,42903.29,0.0,0.01,True
@@ -366,7 +366,7 @@ all_selected,Economic order quantity SKU-2018,288.0,288.0,0.0,0.0,True
 all_selected,Days of cover SKU-2018,224.971370143149,224.9713701431493,3.126388037344441e-13,1e-06,True
 all_selected,Inventory turns SKU-2018,2.02734637357899,2.027346373578992,1.7763568394002505e-15,1e-06,True
 all_selected,GMROI SKU-2018,1.87765607978504,1.8776560797850426,2.6645352591003757e-15,1e-06,True
-all_selected,Overstock cost SKU-2018,1781.56069106092,1781.5606910609245,4.547473508864641e-12,0.0001,True
+all_selected,Holding cost SKU-2018,1781.56069106092,1781.5606910609245,4.547473508864641e-12,0.0001,True
 all_selected,Stock status SKU-2018,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2018,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2019,3027.04,3027.04,0.0,0.01,True
@@ -380,7 +380,7 @@ all_selected,Economic order quantity SKU-2019,36.0,36.0,0.0,0.0,True
 all_selected,Days of cover SKU-2019,171.764705882353,171.76470588235296,5.684341886080802e-14,1e-06,True
 all_selected,Inventory turns SKU-2019,1.88383045525903,1.8838304552590266,3.3306690738754696e-15,1e-06,True
 all_selected,GMROI SKU-2019,2.34056737364968,2.340567373649679,1.3322676295501878e-15,1e-06,True
-all_selected,Overstock cost SKU-2019,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2019,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2019,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2019,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2020,10700.43,10700.43,0.0,0.01,True
@@ -394,7 +394,7 @@ all_selected,Economic order quantity SKU-2020,144.0,144.0,0.0,0.0,True
 all_selected,Days of cover SKU-2020,46.4968152866242,46.496815286624205,7.105427357601002e-15,1e-06,True
 all_selected,Inventory turns SKU-2020,9.31954945224502,9.319549452245022,1.7763568394002505e-15,1e-06,True
 all_selected,GMROI SKU-2020,12.6943990124981,12.69439901249807,2.842170943040401e-14,1e-06,True
-all_selected,Overstock cost SKU-2020,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2020,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2020,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2020,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2021,50759.38,50759.38,0.0,0.01,True
@@ -408,7 +408,7 @@ all_selected,Economic order quantity SKU-2021,54.0,54.0,0.0,0.0,True
 all_selected,Days of cover SKU-2021,57.0527306967985,57.0527306967985,0.0,1e-06,True
 all_selected,Inventory turns SKU-2021,7.59620907524411,7.596209075244113,3.552713678800501e-15,1e-06,True
 all_selected,GMROI SKU-2021,6.57886946950154,6.578869469501537,2.6645352591003757e-15,1e-06,True
-all_selected,Overstock cost SKU-2021,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2021,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2021,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2021,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2022,31204.43,31204.43,0.0,0.01,True
@@ -422,7 +422,7 @@ all_selected,Economic order quantity SKU-2022,384.0,384.0,0.0,0.0,True
 all_selected,Days of cover SKU-2022,67.6023921710765,67.60239217107647,2.842170943040401e-14,1e-06,True
 all_selected,Inventory turns SKU-2022,8.36247529268664,8.362475292686636,3.552713678800501e-15,1e-06,True
 all_selected,GMROI SKU-2022,18.7798457908758,18.77984579087584,3.907985046680551e-14,1e-06,True
-all_selected,Overstock cost SKU-2022,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2022,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2022,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2022,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2023,25920.15,25920.15,0.0,0.01,True
@@ -436,7 +436,7 @@ all_selected,Economic order quantity SKU-2023,336.0,336.0,0.0,0.0,True
 all_selected,Days of cover SKU-2023,5.36482939632546,5.364829396325459,8.881784197001252e-16,1e-06,True
 all_selected,Inventory turns SKU-2023,5.63943161634103,5.63943161634103,0.0,1e-06,True
 all_selected,GMROI SKU-2023,13.7864514243317,13.786451424331677,2.3092638912203256e-14,1e-06,True
-all_selected,Overstock cost SKU-2023,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2023,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2023,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2023,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2024,9850.02,9850.02,0.0,0.01,True
@@ -450,7 +450,7 @@ all_selected,Economic order quantity SKU-2024,264.0,264.0,0.0,0.0,True
 all_selected,Days of cover SKU-2024,41.8522601984565,41.85226019845645,4.973799150320701e-14,1e-06,True
 all_selected,Inventory turns SKU-2024,6.85483870967742,6.85483870967742,0.0,1e-06,True
 all_selected,GMROI SKU-2024,17.7382402876261,17.738240287626088,1.0658141036401503e-14,1e-06,True
-all_selected,Overstock cost SKU-2024,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2024,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2024,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2024,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2025,15745.72,15745.72,0.0,0.01,True
@@ -464,7 +464,7 @@ all_selected,Economic order quantity SKU-2025,768.0,768.0,0.0,0.0,True
 all_selected,Days of cover SKU-2025,100.337731699654,100.33773169965441,4.121147867408581e-13,1e-06,True
 all_selected,Inventory turns SKU-2025,3.4043873065446,3.404387306544595,5.329070518200751e-15,1e-06,True
 all_selected,GMROI SKU-2025,9.07034054172465,9.070340541724647,3.552713678800501e-15,1e-06,True
-all_selected,Overstock cost SKU-2025,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2025,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2025,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2025,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2026,10560.05,10560.05,0.0,0.01,True
@@ -478,7 +478,7 @@ all_selected,Economic order quantity SKU-2026,222.0,222.0,0.0,0.0,True
 all_selected,Days of cover SKU-2026,7.80503144654088,7.805031446540881,8.881784197001252e-16,1e-06,True
 all_selected,Inventory turns SKU-2026,9.91465863453815,9.914658634538153,3.552713678800501e-15,1e-06,True
 all_selected,GMROI SKU-2026,25.4268741633199,25.426874163319944,4.263256414560601e-14,1e-06,True
-all_selected,Overstock cost SKU-2026,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2026,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2026,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2026,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2027,29107.29,29107.29,0.0,0.01,True
@@ -492,7 +492,7 @@ all_selected,Economic order quantity SKU-2027,480.0,480.0,0.0,0.0,True
 all_selected,Days of cover SKU-2027,48.7562772012052,48.75627720120522,2.1316282072803006e-14,1e-06,True
 all_selected,Inventory turns SKU-2027,6.78693343447753,6.786933434477527,2.6645352591003757e-15,1e-06,True
 all_selected,GMROI SKU-2027,13.3299127133718,13.329912713371767,3.197442310920451e-14,1e-06,True
-all_selected,Overstock cost SKU-2027,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2027,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2027,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2027,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2028,8536.25,8536.25,0.0,0.01,True
@@ -506,7 +506,7 @@ all_selected,Economic order quantity SKU-2028,384.0,384.0,0.0,0.0,True
 all_selected,Days of cover SKU-2028,115.930521091811,115.93052109181141,4.121147867408581e-13,1e-06,True
 all_selected,Inventory turns SKU-2028,5.02882767456759,5.0288276745675855,4.440892098500626e-15,1e-06,True
 all_selected,GMROI SKU-2028,12.028095942785,12.028095942785049,4.796163466380676e-14,1e-06,True
-all_selected,Overstock cost SKU-2028,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2028,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2028,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2028,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2029,9143.1,9143.1,0.0,0.01,True
@@ -520,7 +520,7 @@ all_selected,Economic order quantity SKU-2029,84.0,84.0,0.0,0.0,True
 all_selected,Days of cover SKU-2029,61.151832460733,61.15183246073299,7.105427357601002e-15,1e-06,True
 all_selected,Inventory turns SKU-2029,12.2654621264767,12.26546212647672,1.9539925233402755e-14,1e-06,True
 all_selected,GMROI SKU-2029,12.9279849485749,12.92798494857485,5.1514348342607263e-14,1e-06,True
-all_selected,Overstock cost SKU-2029,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2029,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2029,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2029,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2030,8150.8,8150.8,0.0,0.01,True
@@ -534,7 +534,7 @@ all_selected,Economic order quantity SKU-2030,168.0,168.0,0.0,0.0,True
 all_selected,Days of cover SKU-2030,68.7303851640514,68.73038516405136,4.263256414560601e-14,1e-06,True
 all_selected,Inventory turns SKU-2030,8.63492063492063,8.634920634920634,5.329070518200751e-15,1e-06,True
 all_selected,GMROI SKU-2030,9.27203822705553,9.272038227055527,3.552713678800501e-15,1e-06,True
-all_selected,Overstock cost SKU-2030,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2030,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2030,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2030,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2031,25856.38,25856.38,0.0,0.01,True
@@ -548,7 +548,7 @@ all_selected,Economic order quantity SKU-2031,192.0,192.0,0.0,0.0,True
 all_selected,Days of cover SKU-2031,161.92532942899,161.92532942898976,2.5579538487363607e-13,1e-06,True
 all_selected,Inventory turns SKU-2031,2.44658177063744,2.446581770637436,3.9968028886505635e-15,1e-06,True
 all_selected,GMROI SKU-2031,2.4487893506341,2.448789350634095,4.884981308350689e-15,1e-06,True
-all_selected,Overstock cost SKU-2031,208.99639654094,208.99639654094008,8.526512829121202e-14,0.0001,True
+all_selected,Holding cost SKU-2031,208.99639654094,208.99639654094008,8.526512829121202e-14,0.0001,True
 all_selected,Stock status SKU-2031,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2031,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2032,1840.61,1840.6100000000001,2.2737367544323206e-13,0.01,True
@@ -562,7 +562,7 @@ all_selected,Economic order quantity SKU-2032,28.0,28.0,0.0,0.0,True
 all_selected,Days of cover SKU-2032,150.294117647059,150.2941176470588,1.9895196601282805e-13,1e-06,True
 all_selected,Inventory turns SKU-2032,2.06394172399838,2.063941723998381,8.881784197001252e-16,1e-06,True
 all_selected,GMROI SKU-2032,1.87516278197798,1.8751627819779781,1.7763568394002505e-15,1e-06,True
-all_selected,Overstock cost SKU-2032,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2032,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2032,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2032,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2033,45415.96,45415.96,0.0,0.01,True
@@ -576,7 +576,7 @@ all_selected,Economic order quantity SKU-2033,216.0,216.0,0.0,0.0,True
 all_selected,Days of cover SKU-2033,42.6764455782313,42.67644557823129,1.4210854715202004e-14,1e-06,True
 all_selected,Inventory turns SKU-2033,11.47205150717,11.47205150717003,3.019806626980426e-14,1e-06,True
 all_selected,GMROI SKU-2033,7.69054854636513,7.690548546365127,2.6645352591003757e-15,1e-06,True
-all_selected,Overstock cost SKU-2033,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2033,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2033,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2033,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2034,4236.41,4236.41,0.0,0.01,True
@@ -590,7 +590,7 @@ all_selected,Economic order quantity SKU-2034,48.0,48.0,0.0,0.0,True
 all_selected,Days of cover SKU-2034,120.791366906475,120.79136690647482,1.8474111129762605e-13,1e-06,True
 all_selected,Inventory turns SKU-2034,2.32713879122719,2.327138791227189,1.3322676295501878e-15,1e-06,True
 all_selected,GMROI SKU-2034,2.17324194067891,2.1732419406789094,4.440892098500626e-16,1e-06,True
-all_selected,Overstock cost SKU-2034,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2034,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2034,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2034,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2035,3237.21,3237.21,0.0,0.01,True
@@ -604,7 +604,7 @@ all_selected,Economic order quantity SKU-2035,198.0,198.0,0.0,0.0,True
 all_selected,Days of cover SKU-2035,32.8901098901099,32.89010989010989,7.105427357601002e-15,1e-06,True
 all_selected,Inventory turns SKU-2035,8.53774481840654,8.53774481840654,0.0,1e-06,True
 all_selected,GMROI SKU-2035,14.0101009467809,14.010100946780922,2.1316282072803006e-14,1e-06,True
-all_selected,Overstock cost SKU-2035,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2035,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2035,Reorder now,Reorder now,0.0,0.0,True
 all_selected,Suggested order qty SKU-2035,210.0,210.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2036,45558.8,45558.8,0.0,0.01,True
@@ -618,7 +618,7 @@ all_selected,Economic order quantity SKU-2036,132.0,132.0,0.0,0.0,True
 all_selected,Days of cover SKU-2036,20.0917431192661,20.091743119266056,4.263256414560601e-14,1e-06,True
 all_selected,Inventory turns SKU-2036,7.26544969373522,7.265449693735218,1.7763568394002505e-15,1e-06,True
 all_selected,GMROI SKU-2036,8.05041162293374,8.050411622933735,5.329070518200751e-15,1e-06,True
-all_selected,Overstock cost SKU-2036,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2036,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2036,Reorder now,Reorder now,0.0,0.0,True
 all_selected,Suggested order qty SKU-2036,144.0,144.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2037,33315.28,33315.28,0.0,0.01,True
@@ -632,7 +632,7 @@ all_selected,Economic order quantity SKU-2037,132.0,132.0,0.0,0.0,True
 all_selected,Days of cover SKU-2037,162.222222222222,162.22222222222223,2.2737367544323206e-13,1e-06,True
 all_selected,Inventory turns SKU-2037,3.59987586634944,3.5998758663494366,3.552713678800501e-15,1e-06,True
 all_selected,GMROI SKU-2037,4.13590289525602,4.135902895256021,8.881784197001252e-16,1e-06,True
-all_selected,Overstock cost SKU-2037,642.577270402022,642.5772704020222,2.2737367544323206e-13,0.0001,True
+all_selected,Holding cost SKU-2037,642.577270402022,642.5772704020222,2.2737367544323206e-13,0.0001,True
 all_selected,Stock status SKU-2037,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2037,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2038,1453.08,1453.08,0.0,0.01,True
@@ -646,7 +646,7 @@ all_selected,Economic order quantity SKU-2038,44.0,44.0,0.0,0.0,True
 all_selected,Days of cover SKU-2038,349.577464788732,349.57746478873236,3.410605131648481e-13,1e-06,True
 all_selected,Inventory turns SKU-2038,1.66081871345029,1.6608187134502923,2.220446049250313e-15,1e-06,True
 all_selected,GMROI SKU-2038,1.89836196074829,1.8983619607482924,2.4424906541753444e-15,1e-06,True
-all_selected,Overstock cost SKU-2038,12.3662404339198,12.366240433919785,1.5987211554602254e-14,0.0001,True
+all_selected,Holding cost SKU-2038,12.3662404339198,12.366240433919785,1.5987211554602254e-14,0.0001,True
 all_selected,Stock status SKU-2038,Overstock,Overstock,0.0,0.0,True
 all_selected,Suggested order qty SKU-2038,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2039,28603.01,28603.01,0.0,0.01,True
@@ -660,7 +660,7 @@ all_selected,Economic order quantity SKU-2039,204.0,204.0,0.0,0.0,True
 all_selected,Days of cover SKU-2039,6.96185286103542,6.961852861035423,2.6645352591003757e-15,1e-06,True
 all_selected,Inventory turns SKU-2039,8.2632802718655,8.263280271865499,1.7763568394002505e-15,1e-06,True
 all_selected,GMROI SKU-2039,11.8227124374055,11.822712437405537,3.730349362740526e-14,1e-06,True
-all_selected,Overstock cost SKU-2039,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2039,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2039,Stock-out risk,Stock-out risk,0.0,0.0,True
 all_selected,Suggested order qty SKU-2039,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2040,6169.98,6169.98,0.0,0.01,True
@@ -674,7 +674,7 @@ all_selected,Economic order quantity SKU-2040,108.0,108.0,0.0,0.0,True
 all_selected,Days of cover SKU-2040,78.9189189189189,78.91891891891892,1.4210854715202004e-14,1e-06,True
 all_selected,Inventory turns SKU-2040,10.5098529871755,10.509852987175476,2.4868995751603507e-14,1e-06,True
 all_selected,GMROI SKU-2040,13.73547436903,13.73547436903001,1.0658141036401503e-14,1e-06,True
-all_selected,Overstock cost SKU-2040,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2040,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2040,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2040,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2041,40338.07,40338.07,0.0,0.01,True
@@ -688,7 +688,7 @@ all_selected,Economic order quantity SKU-2041,42.0,42.0,0.0,0.0,True
 all_selected,Days of cover SKU-2041,22.8125,22.8125,0.0,1e-06,True
 all_selected,Inventory turns SKU-2041,6.791104050834,6.791104050833995,5.329070518200751e-15,1e-06,True
 all_selected,GMROI SKU-2041,6.22684234054383,6.226842340543827,2.6645352591003757e-15,1e-06,True
-all_selected,Overstock cost SKU-2041,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2041,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2041,Reorder now,Reorder now,0.0,0.0,True
 all_selected,Suggested order qty SKU-2041,48.0,48.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2042,22318.81,22318.81,0.0,0.01,True
@@ -702,7 +702,7 @@ all_selected,Economic order quantity SKU-2042,240.0,240.0,0.0,0.0,True
 all_selected,Days of cover SKU-2042,96.1771058315335,96.17710583153348,1.4210854715202004e-14,1e-06,True
 all_selected,Inventory turns SKU-2042,1.94868053704457,1.9486805370445712,1.3322676295501878e-15,1e-06,True
 all_selected,GMROI SKU-2042,2.58927614715068,2.5892761471506844,4.440892098500626e-15,1e-06,True
-all_selected,Overstock cost SKU-2042,0.0,0.0,0.0,0.0001,True
+all_selected,Holding cost SKU-2042,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2042,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2042,0.0,0.0,0.0,0.0,True
 all_selected,ABC-XYZ count AX,9.0,9.0,0.0,0.0,True

@@ -17,6 +17,7 @@
 - Correction: the 2,616 euros for the three discontinued SKUs is the yearly holding cost of about 361 units above the reorder point plus one order quantity, not of all 690 units.
 - The note under the RFM segments and a few cut-off names and labels now show in full, more revenue headings and chart legends say before returns, and two Inventory column headings now say what they add up.
 - The Start_Here and Assumptions sheets now describe that holding cost as covering overstock and obsolete stock.
+- Version 2 was built in November 2026, and the repository was set up again in December 2026.
 
 ## 2.0, November 2026
 
