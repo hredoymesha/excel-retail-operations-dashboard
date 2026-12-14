@@ -73,7 +73,7 @@ Base forecast revenue is calculated from the average of the latest three months.
 
 `Base Forecast Revenue x (1 + Scenario Demand Uplift)`
 
-This keeps the model simple, transparent, and easy to explain during interviews.
+This keeps the model simple and transparent.
 
 ## Dashboard Design
 
@@ -89,4 +89,4 @@ The dashboard is built for executive scanning:
 
 The dataset is synthetic, so the analysis is designed to demonstrate method and structure rather than predict a real business outcome.
 
-The forecast uses a simple moving average rather than advanced statistical modeling. This is intentional: the goal is to keep the workbook explainable and recruiter-friendly.
+The forecast uses a simple moving average rather than advanced statistical modeling. This is intentional: the goal is to keep the workbook explainable.

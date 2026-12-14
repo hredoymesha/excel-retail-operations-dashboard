@@ -1,8 +1,8 @@
 # Advanced Excel Retail Operations Dashboard
 
-An advanced Excel portfolio project for sales, profitability, inventory risk, ABC product contribution, and demand forecasting analysis.
+An Excel project for sales, profitability, inventory risk, ABC product contribution, and demand forecasting analysis.
 
-This project uses a fictional retail/e-commerce company and synthetic 2025 data. It is designed to demonstrate practical Excel business analytics skills for data analyst, business analyst, operations analyst, and IT analyst roles.
+This project uses a fictional retail/e-commerce company and synthetic 2025 data.
 
 ![Dashboard preview](screenshots/dashboard_preview.png)
 
@@ -79,7 +79,3 @@ The goal is to turn raw sales and inventory data into an executive-ready Excel d
 ## Data Privacy
 
 All data in this project is synthetic and created for portfolio demonstration only. It does not contain real employer, customer, supplier, sales, or fundraising data.
-
-## Portfolio Positioning
-
-This project demonstrates advanced Excel analytics beyond basic reporting. It shows the ability to build a reusable decision-support workbook, connect operational data to business questions, and present insights clearly for non-technical stakeholders.
