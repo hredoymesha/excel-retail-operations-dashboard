@@ -64,7 +64,7 @@ ASSUMPTIONS = [
     ("svc_level", "Target service level", 0.95, PCT, "Probability of not running out during the protection period. Drives safety stock."),
     ("review_days", "Review period (days)", 7, INT, "Days between stock reviews. Added to the lead time."),
     ("order_cost", "Cost of placing one purchase order (EUR)", 25, EUR, "Used in the economic order quantity."),
-    ("hold_rate", "Holding cost per year (share of unit cost)", 0.22, PCT, "Capital, storage and shrinkage. Used for EOQ and overstock cost."),
+    ("hold_rate", "Holding cost per year (share of unit cost)", 0.22, PCT, "Capital, storage and shrinkage. Used for EOQ and the holding cost of overstock and obsolete stock."),
     ("days_year", "Days in a year", 365, INT, "Used to scale annual figures."),
     ("days_month", "Days in a month (for daily spread)", 30, INT, "Monthly standard deviation is divided by the square root of this to get a daily one."),
     ("months_year", "Months in a year", 12, INT, ""),

@@ -111,7 +111,7 @@ DESC = {
         ("Dashboard", "Drop-downs for year, region, channel and category drive the KPI cards, trend and margin charts, top and bottom products and attention lists."),
         ("Profit_Margin", "Profit and loss to contribution margin, and a bridge from the year before showing volume, mix, price, discount, cost, fee and return effects."),
         ("Products", "ABC by revenue, XYZ by demand variability, the 3 x 3 matrix, Pareto chart and a scorecard for every SKU."),
-        ("Inventory", "Safety stock, reorder point, economic order quantity, cover, turns, GMROI, overstock cost, lost sales, status flags and a sorted reorder list."),
+        ("Inventory", "Safety stock, reorder point, economic order quantity, cover, turns, GMROI, holding cost of overstock and obsolete stock, lost sales, status flags and a sorted reorder list."),
         ("Forecast", "Monthly demand by category, four methods tested on held-back months, the best one forecasting twelve months with a band."),
         ("Scenarios", "Five scenarios with an assumptions table, revenue, margin and stock-out risk, and a two-way sensitivity grid."),
         ("Customers", "RFM scores and segments, repeat purchase, monthly cohort retention heat map and a lifetime value estimate."),

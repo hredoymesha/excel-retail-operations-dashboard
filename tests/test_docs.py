@@ -111,6 +111,8 @@ def test_the_workbook_headings_say_what_they_show():
                         ("Checks", "B26"), ("Checks", "B33"), ("Calc_Customers", "E4"), ("Calc_Sku", "D4"),
                         ("Calc_Dashboard", "B41")]:
         assert "before returns" in book[sheet][cell].value, (sheet, cell)
+    for sheet, cell in [("Start_Here", "C28"), ("Assumptions", "C9")]:
+        assert "holding cost of overstock and obsolete stock" in book[sheet][cell].value, (sheet, cell)
     names = [series for chart in (1, 4, 7, 10, 11) for series in series_names(chart)]
     book.close()
     assert all("before returns" in name for name in names if "evenue" in name), names
