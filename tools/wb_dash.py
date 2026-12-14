@@ -141,7 +141,7 @@ def build_dashboard(ctx: Ctx) -> None:
                     "fill": {"color": PAL["navy"]}, "data_labels": {"value": True, "num_format": "#,##0", "font": {"size": 9}}})
     ch4.set_legend({"none": True})
     ch4.set_y_axis({"reverse": True})
-    ch4.set_x_axis({"num_format": "#,##0", "major_gridlines": {"visible": True, "line": {"color": "#E3E8EE"}}})
+    ch4.set_x_axis({"visible": False, "major_gridlines": {"visible": False}})
     ch4.set_size({"width": 570, "height": 300})
     ws.insert_chart(28, 6, ch4, {"x_offset": 16, "y_offset": 6})
 

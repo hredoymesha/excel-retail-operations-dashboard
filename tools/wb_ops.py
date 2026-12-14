@@ -306,7 +306,9 @@ def build_inventory(ctx: Ctx) -> None:
     ws.set_column(0, 0, 16)
     ws.set_column(1, 1, 28)
     ws.set_column(2, 2, 17)
-    ws.set_column(3, 26, 11.5)
+    ws.set_column(3, 9, 11.5)
+    ws.set_column(10, 10, 21)
+    ws.set_column(11, 26, 11.5)
     cs = "Calc_Sku"
 
     # main table first (so the list above can point at it)

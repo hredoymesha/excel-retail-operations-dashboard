@@ -5,6 +5,8 @@
 - XYZ classes now count only the whole months in which a SKU was on sale. Launches and discontinuations had looked like erratic demand. Three SKUs change class: `SKU-2004` is CX (was CZ), `SKU-2013` is CY (was CZ) and `SKU-2007` is AX (was AY).
 - The limits of the results are written down in the README.
 - Version 1 is labelled as archived, and its unsupported note on the dashboard is gone.
+- Every input on the Assumptions sheet now rejects values outside its range. Pasting over a cell still gets past this.
+- Removed the crowded value axis from the top five products chart.
 
 ## 2.0, November 2026
 

@@ -93,6 +93,41 @@ ASSUMPTIONS = [
 ]
 
 
+# name, validation type, lowest, highest, message
+INPUT_RULES = [
+    ("as_of", "date", dt.date(2024, 12, 31), dt.date(2025, 12, 31), "Enter a date from 31 December 2024 to 31 December 2025."),
+    ("svc_level", "decimal", 0.5, 0.9999, "Enter a number from 0.5 to 0.9999."),
+    ("review_days", "integer", 1, 90, "Enter a whole number of days from 1 to 90."),
+    ("order_cost", "decimal", 0, 100000, "Enter an amount from 0 to 100000."),
+    ("hold_rate", "decimal", 0.01, 1, "Enter a share from 1% to 100%."),
+    ("days_year", "integer", 360, 366, "Enter a whole number from 360 to 366."),
+    ("days_month", "integer", 28, 31, "Enter a whole number from 28 to 31."),
+    ("months_year", "integer", 12, 12, "A year has 12 months."),
+    ("dem_window", "integer", 3, 24, "Enter a whole number from 3 to 24."),
+    ("cv_window", "integer", 6, 36, "Enter a whole number from 6 to 36."),
+    ("lost_in_demand", "integer", 0, 1, "Enter 1 for yes or 0 for no."),
+    ("abc_a", "decimal", 0.01, 0.99, "Enter a share from 1% to 99%."),
+    ("abc_b", "decimal", "=abc_a", 0.999, "Enter a share from the class A limit up to 99.9%."),
+    ("xyz_x", "decimal", 0.01, 5, "Enter a number from 0.01 to 5."),
+    ("xyz_y", "decimal", "=xyz_x", 10, "Enter a number from the class X limit up to 10."),
+    ("over_days", "integer", 1, 3650, "Enter a whole number of days from 1 to 3650."),
+    ("risk_cut", "decimal", 0, 1, "Enter a share from 0% to 100%."),
+    ("holdout", "integer", 1, 6, "Enter a whole number from 1 to 6."),
+    ("ma_months", "integer", 1, 6, "Enter a whole number from 1 to 6."),
+    ("band_conf", "decimal", 0.5, 0.999, "Enter a share from 50% to 99.9%."),
+    ("min_ret_units", "integer", 0, 1000000, "Enter a whole number, 0 or more."),
+    ("min_rev_attn", "decimal", 0, 1000000000, "Enter an amount, 0 or more."),
+    ("bottom_min", "integer", 1, 1000, "Enter a whole number from 1 to 1000."),
+    ("rfm_bins", "integer", 3, 10, "Enter a whole number from 3 to 10."),
+    ("seg_hi", "integer", "=seg_mid", "=rfm_bins", "Enter a score from the medium limit up to the number of bins."),
+    ("seg_mid", "integer", "=seg_lo", "=seg_hi", "Enter a score between the low and high limits."),
+    ("seg_lo", "integer", 1, "=seg_mid", "Enter a score from 1 up to the medium limit."),
+    ("disc_rate", "decimal", 0, 1, "Enter a share from 0% to 100%."),
+    ("check_tol", "decimal", 0.01, 100, "Enter a number from 0.01 to 100."),
+    ("ratio_tol", "decimal", 0, 0.01, "Enter a number from 0 to 0.01."),
+]
+
+
 def build_assumptions(ctx: Ctx) -> None:
     ws = ctx.ws["Assumptions"]
     ctx.banner(ws, "Assumptions", 5, "Blue cells on yellow are inputs. Change them and every sheet updates. Nothing else in the workbook is typed in.")
@@ -118,17 +153,13 @@ def build_assumptions(ctx: Ctx) -> None:
         ws.write(r0 + 3 + i, 0, cat, ctx.cell())
         ws.write_blank(r0 + 3 + i, 1, None, ctx.inp(DEC2))
     ctx.name("el_override", absrange("Assumptions", r0 + 3, 1, r0 + 3 + len(CATEGORIES) - 1, 1))
-    ws.data_validation(4 + [a[0] for a in ASSUMPTIONS].index("svc_level"), 1, 4 + [a[0] for a in ASSUMPTIONS].index("svc_level"), 1,
-                       {"validate": "decimal", "criteria": "between", "minimum": 0.5, "maximum": 0.9999,
-                        "error_title": "Service level", "error_message": "Enter a number between 0.5 and 0.9999."})
-    for nm_, lo, hi in [("abc_a", 0.01, 0.99), ("abc_b", 0.01, 0.999), ("hold_rate", 0.0, 1.0), ("band_conf", 0.5, 0.999)]:
+    for nm_, kind, lo, hi, msg in INPUT_RULES:
         rr = 4 + [a[0] for a in ASSUMPTIONS].index(nm_)
-        ws.data_validation(rr, 1, rr, 1, {"validate": "decimal", "criteria": "between", "minimum": lo, "maximum": hi,
-                                          "error_message": f"Enter a number between {lo} and {hi}."})
-    for nm_, lo, hi in [("holdout", 1, 6), ("dem_window", 3, 24), ("cv_window", 6, 36), ("ma_months", 1, 6), ("rfm_bins", 3, 10)]:
-        rr = 4 + [a[0] for a in ASSUMPTIONS].index(nm_)
-        ws.data_validation(rr, 1, rr, 1, {"validate": "integer", "criteria": "between", "minimum": lo, "maximum": hi,
-                                          "error_message": f"Enter a whole number from {lo} to {hi}."})
+        ws.data_validation(rr, 1, rr, 1, {"validate": kind, "criteria": "between", "minimum": lo, "maximum": hi,
+                                          "error_title": "Input not allowed", "error_message": msg})
+    ws.data_validation(r0 + 3, 1, r0 + 3 + len(CATEGORIES) - 1, 1,
+                       {"validate": "decimal", "criteria": "between", "minimum": 0, "maximum": 10,
+                        "error_title": "Input not allowed", "error_message": "Enter a number from 0 to 10, or leave it blank."})
     ws.freeze_panes(4, 0)
 
 
