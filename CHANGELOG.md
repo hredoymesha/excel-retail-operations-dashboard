@@ -7,6 +7,10 @@
 - Version 1 is labelled as archived, and its unsupported note on the dashboard is gone.
 - Every input on the Assumptions sheet now rejects values outside its range. Pasting over a cell still gets past this.
 - Removed the crowded value axis from the top five products chart.
+- `tools/build_workbook.py` now writes to its own file name and no longer overwrites the shipped workbook.
+- The walkthrough gave 5,904 euros as the holding cost of the ten overstocked SKUs. That figure included three obsolete SKUs. The ten cost 3,288 euros and the three 2,616.
+- Revenue figures on the report sheets are now labelled as before returns. No formula changed.
+- The README Limits figures and the walkthrough holding costs now have tests.
 
 ## 2.0, November 2026
 

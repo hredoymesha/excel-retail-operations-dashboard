@@ -46,7 +46,7 @@ Data: `inventory_daily.csv` (stock, lost units), `purchase_orders.csv`, `product
 
 Method: Safety stock = z x square root of (protection period x daily variance + (demand x lead time SD) squared), with z from the 95% service level. Reorder point = demand over the protection period + safety stock. Order quantity = economic order quantity rounded up to the minimum order. Status flags use stock on hand and on order against the reorder point and days of cover. `analysis/abc_xyz.py`.
 
-Finding: Stock-outs cost 2,088 units in 2025, 5.4% of demand, about 49,737 euros of revenue. Four SKUs are at or below their reorder point: the merino base layer, the gel pens, the daypack and the tent. Ten more have less cover than their lead time. Ten are overstocked, at a holding cost of about 5,904 euros a year, and three discontinued SKUs hold 690 units.
+Finding: Stock-outs cost 2,088 units in 2025, 5.4% of demand, about 49,737 euros of revenue. Four SKUs are at or below their reorder point: the merino base layer, the gel pens, the daypack and the tent. Ten more have less cover than their lead time. Ten are overstocked, at a holding cost of about 3,288 euros a year. Three discontinued SKUs hold 690 units, which cost another 2,616 euros a year to hold.
 
 Action (illustrative): Place the orders in the reorder list on `Inventory` (suggested quantities are there). Stop reordering the overstocked SKUs. Decide whether to mark down the 690 units of discontinued stock.
 
@@ -70,7 +70,7 @@ Data: `promotions.csv` and the sales lines that carry a promotion id. `Promotion
 
 Method: Baseline = average daily sales over up to 56 days before the promotion, without other promotion days. Lift = units in the promotion against the baseline. Break-even uplift = discount / (margin at list price - discount). Extra gross profit = promotion gross profit minus baseline gross profit over the same days. `analysis/customers.py`.
 
-Finding: Of 73 promotions with a baseline, 35 added gross profit and 38 lost it, for a net change of -3,838 euros. Summer Clearance lost 4,124 euros over three years and Back to Office added 1,873. Black Friday week with a 30% discount in 2024 lost 1,679 euros; at 25% in 2023 it made 212. The net figure is only about 0.16% of revenue, so I treat it as noise.
+Finding: Of 73 promotions with a baseline, 35 added gross profit and 38 lost it, for a net change of -3,838 euros. Summer Clearance lost 4,124 euros over three years and Back to Office added 1,873. Black Friday week with a 30% discount in 2024 lost 1,679 euros; at 25% in 2023 it made 212. The net figure is only about 0.16% of revenue. It is small and not tested against noise.
 
 Action (illustrative): Cut the depth of clearance discounts or shorten them. Because the baseline ignores seasonality, treat the November and December lifts with care.
 

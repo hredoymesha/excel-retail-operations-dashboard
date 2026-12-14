@@ -1,6 +1,8 @@
-"""Build Excel_Retail_Operations_Dashboard_v2.xlsx from the CSV files in data/.
+"""Build a copy of the version 2 workbook from the CSV files in data/.
 
     python tools/build_workbook.py
+
+Warning: the script cannot make the PivotTable or Power Query sheets, so do not write over the shipped workbook.
 
 The workbook holds live formulas. Open it in Excel and it calculates on load.
 """
@@ -27,7 +29,7 @@ import wb_plan  # noqa: E402
 import wb_cust  # noqa: E402
 import wb_meta  # noqa: E402
 
-OUT = ROOT / "Excel_Retail_Operations_Dashboard_v2.xlsx"
+OUT = ROOT / "Excel_Retail_Operations_Dashboard_v2_built.xlsx"
 
 
 def load_all() -> dict:

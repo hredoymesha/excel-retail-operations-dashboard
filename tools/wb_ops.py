@@ -73,7 +73,7 @@ def build_profit(ctx: Ctx) -> None:
     items = [
         ("List value (units x list price)", "list_value", 1, False),
         ("Discounts", "discount_value", -1, False),
-        ("Net revenue", "net_revenue", 1, True),
+        ("Net revenue before returns", "net_revenue", 1, True),
         ("Cost of goods sold", "cogs", -1, False),
         ("Gross profit", "gross_profit", 1, True),
         ("Shipping", "shipping", -1, False),
@@ -215,7 +215,8 @@ def build_products(ctx: Ctx) -> None:
     ws.set_column(1, 1, 11)
     ws.set_column(2, 2, 28)
     ws.set_column(3, 3, 17)
-    ws.set_column(4, 14, 12)
+    ws.set_column(4, 4, 17)
+    ws.set_column(5, 14, 12)
     ws.set_column(15, 15, 12, None, {"hidden": True})
     cs = "Calc_Sku"
     f5, l5 = 5, 4 + NS
@@ -245,7 +246,7 @@ def build_products(ctx: Ctx) -> None:
                    ctx.fmt(text_wrap=True, font_size=9, font_color=PAL["slate"], valign="top", italic=True))
 
     T0 = 12
-    heads = ["Rank", "SKU", "Product", "Category", "Revenue (window)", "Share", "Cumulative share", "ABC", "XYZ", "Class",
+    heads = ["Rank", "SKU", "Product", "Category", "Revenue before returns (window)", "Share", "Cumulative share", "ABC", "XYZ", "Class",
              "Gross margin %", "Return rate", "Lost units", "Days of cover", "Stock status", "Row in Calc_Sku"]
     ws.write(T0 - 1, 0, "SKU scorecard, sorted by revenue", ctx.h1())
     ws.write_row(T0, 0, heads, ctx.head())

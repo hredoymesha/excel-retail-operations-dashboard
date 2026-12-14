@@ -4,7 +4,7 @@ Some things were done by hand in Excel, and some things were not tested. This pa
 
 ## What the build script leaves out
 
-`tools/build_workbook.py` writes the formulas, tables, named ranges, charts, drop-downs and conditional formats. It can't write a PivotTable, slicers or Power Query connections. Those were added in Excel afterwards, on two sheets, `Pivot_Revenue` and `Power_Query`. If you build the workbook again with the script, they disappear, so either keep the saved file or repeat the steps below.
+`tools/build_workbook.py` writes the formulas, tables, named ranges, charts, drop-downs and conditional formats. It can't write a PivotTable, slicers or Power Query connections. Those were added in Excel afterwards, on two sheets, `Pivot_Revenue` and `Power_Query`. A workbook built by the script does not have them, so keep the shipped file or repeat the steps below.
 
 ## The PivotTable and slicers
 
@@ -60,6 +60,6 @@ The workbook was opened in desktop Excel 16 on Windows, recalculated, checked fo
 
 Excel showed one problem LibreOffice had hidden. Text built with `TEXT()` and a number format breaks under some regional settings, so the dashboard no longer does it. The only `TEXT()` left uses `"0%"`, which has no separator.
 
-The workbook uses 47 functions: ABS, AND, AVERAGE, AVERAGEIF, AVERAGEIFS, CEILING, CELL, CHOOSE, COUNT, COUNTA, COUNTIF, COUNTIFS, DATE, DAY, EDATE, FIND, IF, IFERROR, INDEX, ISERR, ISERROR, ISNA, ISNUMBER, LEFT, LN, MATCH, MAX, MIN, MOD, MONTH, NA, NOT, OR, RANK, ROWS, SEARCH, SQRT, SUM, SUMIF, SUMIFS, SUMPRODUCT, TEXT, YEAR, NORM.S.DIST, NORM.S.INV, PERCENTILE.INC and STDEV.S. The last four need Excel 2010. Nothing needs Microsoft 365. I left out `FORECAST.ETS` because LibreOffice doesn't evaluate it the way Excel does, so the forecast uses a seasonal index you can follow cell by cell.
+The workbook uses 48 functions: ABS, AND, AVERAGE, AVERAGEIF, AVERAGEIFS, CEILING, CELL, CHOOSE, COUNT, COUNTA, COUNTIF, COUNTIFS, DATE, DAY, EDATE, EOMONTH, FIND, IF, IFERROR, INDEX, ISERR, ISERROR, ISNA, ISNUMBER, LEFT, LN, MATCH, MAX, MIN, MOD, MONTH, NA, NOT, OR, RANK, ROWS, SEARCH, SQRT, SUM, SUMIF, SUMIFS, SUMPRODUCT, TEXT, YEAR, NORM.S.DIST, NORM.S.INV, PERCENTILE.INC and STDEV.S. The last four need Excel 2010. Nothing needs Microsoft 365. I left out `FORECAST.ETS` because LibreOffice doesn't evaluate it the way Excel does, so the forecast uses a seasonal index you can follow cell by cell.
 
 LibreOffice and Excel can differ in the last decimals of `PERCENTILE.INC`, `NORM.S.INV` and `STDEV.S`. The tolerances are in `outputs/workbook_parity.csv`.

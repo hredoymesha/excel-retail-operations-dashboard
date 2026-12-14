@@ -6,7 +6,7 @@ This is my first version. It looks at sales, profit, stock and a simple forecast
 
 ![Dashboard preview](screenshots/dashboard_preview.png)
 
-The picture shows the dashboard before its note was replaced.
+This screenshot shows the dashboard before the wrong note was replaced.
 
 ## Questions
 

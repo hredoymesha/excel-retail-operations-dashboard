@@ -248,7 +248,9 @@ def build_scenarios(ctx: Ctx) -> None:
     ctx.back_link(ws)
     ws.set_column(0, 0, 30)
     ws.set_column(1, 1, 28)
-    ws.set_column(2, 14, 14)
+    ws.set_column(2, 4, 14)
+    ws.set_column(5, 5, 24)
+    ws.set_column(6, 14, 14)
     hdr = ctx.head()
     cell = ctx.cell()
     ws.write(3, 0, "Scenario", ctx.fmt(bold=True, font_color=PAL["navy"], align="right"))
@@ -276,7 +278,7 @@ def build_scenarios(ctx: Ctx) -> None:
     # category block
     C0 = A0 + 9
     ws.write(C0 - 1, 0, "Base year by category (trailing window)", ctx.h1())
-    ws.write_row(C0, 0, ["Category", "Units", "Revenue", "Cost of goods", "Net price per unit", "Cost per unit", "Elasticity"], hdr)
+    ws.write_row(C0, 0, ["Category", "Units", "Revenue before returns", "Cost of goods", "Net price per unit", "Cost per unit", "Elasticity"], hdr)
     ws.set_row(C0, 32)
     cs = "Calc_Sku"
     for j, c in enumerate(CATEGORIES):
@@ -295,7 +297,7 @@ def build_scenarios(ctx: Ctx) -> None:
     # SKU block
     K0 = C0 + NC + 14
     ws.write(K0 - 1, 0, "Stock-out risk by SKU: chance that stock on hand and on order does not cover demand over lead time plus review period", ctx.h1())
-    heads = ["SKU", "Product", "Category", "Active (1 yes)", "Stock position", "Demand per day", "SD daily demand", "Lead time", "Lead time SD", "Revenue (window)", "Elasticity"]
+    heads = ["SKU", "Product", "Category", "Active (1 yes)", "Stock position", "Demand per day", "SD daily demand", "Lead time", "Lead time SD", "Revenue before returns (window)", "Elasticity"]
     for s in SCN:
         heads += [f"Demand multiplier: {s[0]}", f"Risk: {s[0]}"]
     ws.write_row(K0, 0, heads, hdr)
@@ -328,7 +330,7 @@ def build_scenarios(ctx: Ctx) -> None:
     # comparison
     S0 = C0 + NC + 3
     ws.write(S0 - 1, 0, "All scenarios side by side", ctx.h1())
-    ws.write_row(S0, 0, ["Scenario", "Revenue", "Gross profit", "Gross margin %", "Revenue vs base", "Gross profit vs base", "Stock-out risk (revenue-weighted)", "SKUs above the risk limit"], hdr)
+    ws.write_row(S0, 0, ["Scenario", "Revenue before returns", "Gross profit", "Gross margin %", "Revenue vs base", "Gross profit vs base", "Stock-out risk (revenue-weighted)", "SKUs above the risk limit"], hdr)
     ws.set_row(S0, 44)
     for si, s in enumerate(SCN):
         r = S0 + 1 + si
@@ -350,7 +352,7 @@ def build_scenarios(ctx: Ctx) -> None:
     ctx.refs["scn_cat_rev_sum"] = f"SUM(Scenarios!$C${c1}:$C${c2})"
     # selected scenario cards
     ws.write(3, 4, "Selected scenario", ctx.fmt(bold=True, font_color=PAL["navy"], align="right"))
-    cards = [("Revenue", 1, EUR), ("Gross profit", 2, EUR), ("Gross margin", 3, PCT), ("Stock-out risk", 6, PCT), ("SKUs above limit", 7, INT)]
+    cards = [("Revenue before returns", 1, EUR), ("Gross profit", 2, EUR), ("Gross margin", 3, PCT), ("Stock-out risk", 6, PCT), ("SKUs above limit", 7, INT)]
     for i, (lab, col, num) in enumerate(cards):
         ws.write(2, 5 + i, lab, ctx.fmt(bold=True, font_color=PAL["white"], bg_color=PAL["navy"], align="center"))
         ws.write_formula(3, 5 + i, f"=INDEX({cn(col)}${S0+2}:{cn(col)}${S0+1+len(SCN)},MATCH(sel_scn,$A${S0+2}:$A${S0+1+len(SCN)},0))",

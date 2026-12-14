@@ -69,7 +69,7 @@ def build_customers(ctx: Ctx) -> None:
     # segments
     S0 = 4
     ws.write(S0, 0, "RFM segments", ctx.h1())
-    ws.write_row(S0 + 1, 0, ["Segment", "Customers", "Share of customers", "Revenue", "Share of revenue", "Orders per customer", "Days since last order"], hdr)
+    ws.write_row(S0 + 1, 0, ["Segment", "Customers", "Share of customers", "Revenue before returns", "Share of revenue", "Orders per customer", "Days since last order"], hdr)
     ws.set_row(S0 + 1, 32)
     sg = cr("I")
     for i, seg in enumerate(SEGMENTS):
@@ -294,7 +294,7 @@ def build_returns(ctx: Ctx) -> None:
     # category table
     C0 = 4
     ws.write(C0, 0, "By category", ctx.h1())
-    ws.write_row(C0 + 1, 0, ["", "Category", "", "Units sold", "Units returned", "Return rate", "Refunds", "Cost of returns", "Net revenue", "Cost of returns % of revenue"], hdr)
+    ws.write_row(C0 + 1, 0, ["", "Category", "", "Units sold", "Units returned", "Return rate", "Refunds", "Cost of returns", "Net revenue before returns", "Cost of returns % of revenue"], hdr)
     ws.set_row(C0 + 1, 44)
     for j, cat in enumerate(CATEGORIES + ["All"]):
         r = C0 + 2 + j
@@ -321,7 +321,7 @@ def build_returns(ctx: Ctx) -> None:
     T0 = 30
     f, l = T0 + 2, T0 + 1 + NSKU
     ws.write(T0 - 1, 0, "By SKU", ctx.h1())
-    ws.write_row(T0, 0, ["SKU", "Product", "Category", "Units sold", "Units returned", "Return rate", "Refunds", "Cost of returns", "Net revenue", "Cost of returns % of revenue", "Enough sales (1 yes)", "Rank by return rate"], hdr)
+    ws.write_row(T0, 0, ["SKU", "Product", "Category", "Units sold", "Units returned", "Return rate", "Refunds", "Cost of returns", "Net revenue before returns", "Cost of returns % of revenue", "Enough sales (1 yes)", "Rank by return rate"], hdr)
     ws.set_row(T0, 44)
     for i in range(NSKU):
         r = T0 + 1 + i

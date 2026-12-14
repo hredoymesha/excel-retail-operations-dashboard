@@ -7,7 +7,7 @@ from wb_data import REGIONS
 
 KPIS = [
     # label, row key on Calc_Dashboard, number format, kind (money, ratio)
-    ("Revenue", "net_revenue", EUR, "money"),
+    ("Revenue before returns", "net_revenue", EUR, "money"),
     ("Gross profit", "gross_profit", EUR, "money"),
     ("Gross margin", "gm_pct", PCT, "ratio"),
     ("Contribution margin", "cm_pct", PCT, "ratio"),
@@ -165,8 +165,8 @@ def build_dashboard(ctx: Ctx) -> None:
         ws.write_formula(row, col, formula, fm)
 
     T = 45
-    block(T, 1, "Top five products by revenue", ["#", "Product", "Revenue"], [1, 3, 2])
-    block(T, 7, "Bottom five products by revenue (with sales)", ["#", "Product", "Revenue"], [1, 3, 2])
+    block(T, 1, "Top five products by revenue", ["#", "Product", "Revenue before returns"], [1, 3, 2])
+    block(T, 7, "Bottom five products by revenue (with sales)", ["#", "Product", "Revenue before returns"], [1, 3, 2])
     for j in range(5):
         r = T + 2 + j
         src = ctx.top_rows[0] + j + 1
