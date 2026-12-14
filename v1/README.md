@@ -1,14 +1,14 @@
-# Advanced Excel Retail Operations Dashboard
+# Excel Retail Operations Dashboard, version 1
 
-An Excel project for sales, profitability, inventory risk, ABC product contribution, and demand forecasting analysis.
+> Superseded by version 2. This version has known mistakes, see [CHANGELOG.md](../CHANGELOG.md).
 
-This project uses a fictional retail/e-commerce company and synthetic 2025 data.
+This is my first version. It looks at sales, profit, stock and a simple forecast for a made-up shop, using synthetic 2025 data.
 
 ![Dashboard preview](screenshots/dashboard_preview.png)
 
-## Project Objective
+The picture shows the dashboard before its note was replaced.
 
-The goal is to turn raw sales and inventory data into an executive-ready Excel dashboard that helps answer:
+## Questions
 
 - Which months, regions, and product categories drive revenue?
 - How profitable is the business after discounts and unit costs?
@@ -18,7 +18,7 @@ The goal is to turn raw sales and inventory data into an executive-ready Excel d
 
 ## Workbook Features
 
-- Executive KPI dashboard
+- A dashboard sheet with the main figures
 - Native Excel charts for revenue, gross profit, region performance, and inventory status
 - Transaction-level sales dataset
 - SKU and warehouse-level inventory analysis
@@ -27,7 +27,7 @@ The goal is to turn raw sales and inventory data into an executive-ready Excel d
 - Three-month moving average forecast model
 - Scenario uplift assumption
 - Conditional formatting for inventory risk
-- Structured tables, filters, formulas, and clean workbook navigation
+- Tables, filters and formulas
 
 ## Files
 
@@ -65,12 +65,11 @@ The goal is to turn raw sales and inventory data into an executive-ready Excel d
 - Conditional formatting
 - Native Excel charts
 - CSV-based sample data
-- Business analysis and dashboard design
 
 ## How To Use
 
 1. Download or open `Excel_Retail_Operations_Dashboard.xlsx`.
-2. Start from the `Dashboard` sheet for the executive view.
+2. Start from the `Dashboard` sheet.
 3. Review `Sales_Data` and `Inventory_Data` for the source data.
 4. Change assumptions in the `Assumptions` sheet, especially the scenario demand uplift.
 5. Check `Forecast_Model` to see how the forecast changes.
@@ -78,4 +77,4 @@ The goal is to turn raw sales and inventory data into an executive-ready Excel d
 
 ## Data Privacy
 
-All data in this project is synthetic and created for portfolio demonstration only. It does not contain real employer, customer, supplier, sales, or fundraising data.
+All data in this project is synthetic and made up for this project. It does not contain real employer, customer, supplier, sales, or fundraising data.

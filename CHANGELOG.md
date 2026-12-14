@@ -1,10 +1,21 @@
 # Changelog
 
+## 2.1, December 2026
+
+- XYZ classes now count only the whole months in which a SKU was on sale. Launches and discontinuations had looked like erratic demand. Three SKUs change class: `SKU-2004` is CX (was CZ), `SKU-2013` is CY (was CZ) and `SKU-2007` is AX (was AY).
+- The limits of the results are written down in the README.
+- Version 1 is labelled as archived, and its unsupported note on the dashboard is gone.
+
 ## 2.0, November 2026
 
-A new workbook on a new, larger data set, plus Python scripts that rebuild the numbers. Version 1 is kept in `v1/`, with the same workbook and data.
+A new workbook on a new, larger data set, plus Python scripts that rebuild the numbers. Version 1 is kept in `v1/`, with the same data and formulas.
 
-What is new: three years of synthetic daily data (42 SKUs, 6 categories, 5 regions, 4 channels, 4,000 customers) with promotions, returns, shipping and payment fees, supplier delays and stock-outs. A messy sales export with a cleaning script and a log of every change. A workbook with 24 sheets built by script: a dashboard with selectors, contribution margin and a margin bridge, ABC-XYZ, reorder points, a forecast tested on held-back months, scenarios, RFM and cohorts, promotion lift, returns, and a Checks sheet with 42 tests. Two more sheets, `Pivot_Revenue` and `Power_Query`, were added by hand in Excel. The `analysis/` scripts, 40 tests and `tools/verify_workbook.py` check the numbers. The docs are in `docs/`.
+What is new:
+
+- Three years of synthetic daily data, with promotions, returns, fees, supplier delays and stock-outs.
+- A messy sales export, a cleaning script and a log of every change.
+- A new workbook. The script builds most sheets. `Pivot_Revenue` and `Power_Query` were added by hand in Excel.
+- Python versions of the calculations in `analysis/`, plus tests.
 
 ### What was wrong in version 1
 

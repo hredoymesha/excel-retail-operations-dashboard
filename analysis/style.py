@@ -1,4 +1,3 @@
-"""One plain chart style for the matplotlib figures."""
 import matplotlib.pyplot as plt
 
 COLOURS = dict(navy="#1F3A5F", teal="#2A7F8E", amber="#C98B2B", sky="#A3B4C6", slate="#5B6B7B", grey="#8895A3")

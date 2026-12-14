@@ -61,7 +61,7 @@ def main() -> None:
     ax = inv[(inv.abc == "A") & (inv.xyz == "X")]
     cz = inv[(inv.abc == "C") & (inv.xyz == "Z")]
     f.append(("ABC and XYZ",
-              f"{len(a)} of {len(inv)} SKUs make up the first 80% of 2025 revenue (class A). {len(ax)} of them have steady demand (AX) and {len(cz)} SKUs are small and erratic (CZ).",
+              f"{len(a)} of {len(inv)} SKUs make up the first 80% of 2025 revenue (class A). {len(ax)} of them have steady demand (AX). Small and erratic SKUs (CZ): {len(cz)}.",
               "analysis/abc_xyz.py"))
 
     # 5 promotions

@@ -55,6 +55,10 @@ Try it on a real extract and see which assumptions break first. Take seasonality
 - Tested in desktop Excel on Windows and in LibreOffice. Mac Excel, Excel for the web and Google Sheets were not tried. [`docs/manual-steps.md`](docs/manual-steps.md) has the details.
 - The workbook holds sales by month, SKU, region and channel. Order lines are in the CSV files.
 - About three quarters of order lines have no customer id, so the customer work covers identified customers only.
+- Returns that would arrive after 31 December 2025 are not in the data. The December 2025 return rate is 2.69% of units, against about 4.8% in a typical month. That flatters 2025, so the 2024 to 2025 margin change of +2,766 euros is fragile.
+- The forecasts are weak. The winning error (WAPE) per category runs from 16% to 45%, 27.5% on average, and each method is picked on the same three months (October to December 2025) that measure it. In Apparel the winner has 44.6% against 50.6% for simply repeating last month.
+- The promotion result of -3,838 euros is small: about 0.16% of revenue, from 10,408 euros of gains and 14,246 of losses. I treat it as noise, not as proof that promotions lose money.
+- Revenue in the workbook and in `outputs/` is before returns. Refunds over the three years were 172,934 euros.
 - Building the workbook again with the script drops the PivotTable and Power Query sheets.
 
 ## Folder map
@@ -86,6 +90,12 @@ python tools/check_data.py
 python analysis/run_all.py
 python tools/build_workbook.py
 python -m pytest tests
+```
+
+**Warning:** `python tools/build_workbook.py` writes over the workbook in this repository, and the new file has no PivotTable or Power Query sheet. To keep the original, write to another name:
+
+```
+python tools/build_workbook.py --out my_copy.xlsx
 ```
 
 `tools/verify_workbook.py` needs LibreOffice and takes several minutes. Add `--no-values` to `build_workbook.py` to skip the LibreOffice pass that stores calculated values in the file.

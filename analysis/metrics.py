@@ -84,7 +84,13 @@ def sku_stats(t: dict, monthly: pd.DataFrame) -> pd.DataFrame:
     g["cum_before"] = [g.rev[g["rank"] < r].sum() / total for r in g["rank"]]
     g["abc"] = np.where(g.cum_before < A["abc_a"], "A", np.where(g.cum_before < A["abc_b"], "B", "C"))
     last = dem.iloc[:, -A["cv_window"]:]
-    g["cv"] = last.std(axis=1, ddof=1) / last.mean(axis=1)
+    # Only whole months on sale count, otherwise launches and discontinuations look like erratic demand.
+    life = t["products"].set_index("sku").reindex(last.index)
+    month_end = last.columns + pd.offsets.MonthEnd(0)
+    on_sale = [(last.columns >= a) & (month_end <= (month_end[-1] if pd.isna(z) else z))
+               for a, z in zip(life.launch_date, life.discontinued_date)]
+    last = last.where(pd.DataFrame(on_sale, index=last.index, columns=last.columns))
+    g["cv"] = (last.std(axis=1, ddof=1) / last.mean(axis=1)).fillna(0)
     g["xyz"] = np.where(g.cv <= A["xyz_x"], "X", np.where(g.cv <= A["xyz_y"], "Y", "Z"))
     w = dem.iloc[:, -A["dem_window"]:]
     g["dem_window"] = w.sum(axis=1)

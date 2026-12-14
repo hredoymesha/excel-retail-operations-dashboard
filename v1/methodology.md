@@ -1,10 +1,12 @@
-# Methodology
+# Version 1 methodology
+
+> Superseded by version 2. This version has known mistakes, see [CHANGELOG.md](../CHANGELOG.md).
 
 ## Scenario
 
 The workbook models a fictional multi-channel retail company selling products across electronics, office, home and kitchen, apparel, and beauty categories. The business operates across four Finnish regions and three sales channels.
 
-The project combines sales performance, product profitability, inventory risk, and forecasting into one Excel decision-support workbook.
+The project combines sales performance, product profitability, inventory risk, and forecasting in one Excel workbook.
 
 ## Data Model
 
@@ -75,18 +77,16 @@ Base forecast revenue is calculated from the average of the latest three months.
 
 This keeps the model simple and transparent.
 
-## Dashboard Design
+## Dashboard
 
-The dashboard is built for executive scanning:
-
-- KPI cards summarize the most important metrics.
+- KPI cards summarise the most important metrics.
 - Trend charts show monthly revenue and gross profit movement.
 - Bar charts compare region and category performance.
 - Inventory status counts highlight operational risk.
-- A short executive takeaway converts the numbers into business language.
+- A short note under the figures.
 
 ## Limitations
 
-The dataset is synthetic, so the analysis is designed to demonstrate method and structure rather than predict a real business outcome.
+The dataset is synthetic, so it shows a method and cannot say anything about a real business.
 
-The forecast uses a simple moving average rather than advanced statistical modeling. This is intentional: the goal is to keep the workbook explainable.
+The forecast uses a simple moving average rather than statistical modelling. I kept it simple so it can be explained.

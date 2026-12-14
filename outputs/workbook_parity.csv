@@ -163,8 +163,8 @@ all_selected,Suggested order qty SKU-2003,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2004,0.0,0.0,0.0,0.01,True
 all_selected,Revenue rank SKU-2004,42.0,42.0,0.0,0.0,True
 all_selected,ABC class SKU-2004,C,C,0.0,0.0,True
-all_selected,CV of demand SKU-2004,1.24996061675183,1.2499606167518276,2.4424906541753444e-15,1e-06,True
-all_selected,XYZ class SKU-2004,Z,Z,0.0,0.0,True
+all_selected,CV of demand SKU-2004,0.3838202989212216,0.3838202989212216,0.0,1e-06,True
+all_selected,XYZ class SKU-2004,X,X,0.0,0.0,True
 all_selected,Safety stock SKU-2004,0.0,0.0,0.0,1e-06,True
 all_selected,Reorder point SKU-2004,0.0,0.0,0.0,1e-06,True
 all_selected,Economic order quantity SKU-2004,12.0,12.0,0.0,0.0,True
@@ -190,7 +190,7 @@ all_selected,Suggested order qty SKU-2005,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2006,18660.63,18660.63,0.0,0.01,True
 all_selected,Revenue rank SKU-2006,22.0,22.0,0.0,0.0,True
 all_selected,ABC class SKU-2006,A,A,0.0,0.0,True
-all_selected,CV of demand SKU-2006,0.994228124963271,0.9942281249632711,1.1102230246251565e-16,1e-06,True
+all_selected,CV of demand SKU-2006,0.9068679854097337,0.9068679854097337,0.0,1e-06,True
 all_selected,XYZ class SKU-2006,Z,Z,0.0,0.0,True
 all_selected,Safety stock SKU-2006,23.6764804409084,23.67648044090838,1.7763568394002505e-14,1e-06,True
 all_selected,Reorder point SKU-2006,35.5723708518673,35.572370851867284,1.4210854715202004e-14,1e-06,True
@@ -204,8 +204,8 @@ all_selected,Suggested order qty SKU-2006,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2007,36182.83,36182.83,0.0,0.01,True
 all_selected,Revenue rank SKU-2007,7.0,7.0,0.0,0.0,True
 all_selected,ABC class SKU-2007,A,A,0.0,0.0,True
-all_selected,CV of demand SKU-2007,0.621158872710881,0.6211588727108809,1.1102230246251565e-16,1e-06,True
-all_selected,XYZ class SKU-2007,Y,Y,0.0,0.0,True
+all_selected,CV of demand SKU-2007,0.39683822026144017,0.3968382202614401,5.551115123125783e-17,1e-06,True
+all_selected,XYZ class SKU-2007,X,X,0.0,0.0,True
 all_selected,Safety stock SKU-2007,88.1166647816167,88.11666478161675,4.263256414560601e-14,1e-06,True
 all_selected,Reorder point SKU-2007,149.596116836411,149.59611683641126,2.5579538487363607e-13,1e-06,True
 all_selected,Economic order quantity SKU-2007,72.0,72.0,0.0,0.0,True
@@ -288,8 +288,8 @@ all_selected,Suggested order qty SKU-2012,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2013,7446.64,7446.64,0.0,0.01,True
 all_selected,Revenue rank SKU-2013,34.0,34.0,0.0,0.0,True
 all_selected,ABC class SKU-2013,C,C,0.0,0.0,True
-all_selected,CV of demand SKU-2013,0.958484043198435,0.9584840431984347,3.3306690738754696e-16,1e-06,True
-all_selected,XYZ class SKU-2013,Z,Z,0.0,0.0,True
+all_selected,CV of demand SKU-2013,0.5323236565018632,0.5323236565018632,0.0,1e-06,True
+all_selected,XYZ class SKU-2013,Y,Y,0.0,0.0,True
 all_selected,Safety stock SKU-2013,34.5588801066472,34.558880106647166,3.552713678800501e-14,1e-06,True
 all_selected,Reorder point SKU-2013,47.8794280518526,47.87942805185264,4.263256414560601e-14,1e-06,True
 all_selected,Economic order quantity SKU-2013,48.0,48.0,0.0,0.0,True
@@ -680,7 +680,7 @@ all_selected,Suggested order qty SKU-2040,0.0,0.0,0.0,0.0,True
 all_selected,ABC revenue SKU-2041,40338.07,40338.07,0.0,0.01,True
 all_selected,Revenue rank SKU-2041,5.0,5.0,0.0,0.0,True
 all_selected,ABC class SKU-2041,A,A,0.0,0.0,True
-all_selected,CV of demand SKU-2041,0.671722270568346,0.6717222705683459,1.1102230246251565e-16,1e-06,True
+all_selected,CV of demand SKU-2041,0.4515182559420126,0.4515182559420126,0.0,1e-06,True
 all_selected,XYZ class SKU-2041,Y,Y,0.0,0.0,True
 all_selected,Safety stock SKU-2041,29.2375117500624,29.237511750062428,2.842170943040401e-14,1e-06,True
 all_selected,Reorder point SKU-2041,63.2101144897884,63.21011448978845,4.973799150320701e-14,1e-06,True
@@ -705,15 +705,15 @@ all_selected,GMROI SKU-2042,2.58927614715068,2.5892761471506844,4.44089209850062
 all_selected,Overstock cost SKU-2042,0.0,0.0,0.0,0.0001,True
 all_selected,Stock status SKU-2042,OK,OK,0.0,0.0,True
 all_selected,Suggested order qty SKU-2042,0.0,0.0,0.0,0.0,True
-all_selected,ABC-XYZ count AX,8.0,8.0,0.0,0.0,True
-all_selected,ABC-XYZ count AY,10.0,10.0,0.0,0.0,True
+all_selected,ABC-XYZ count AX,9.0,9.0,0.0,0.0,True
+all_selected,ABC-XYZ count AY,9.0,9.0,0.0,0.0,True
 all_selected,ABC-XYZ count AZ,4.0,4.0,0.0,0.0,True
 all_selected,ABC-XYZ count BX,2.0,2.0,0.0,0.0,True
 all_selected,ABC-XYZ count BY,4.0,4.0,0.0,0.0,True
 all_selected,ABC-XYZ count BZ,4.0,4.0,0.0,0.0,True
-all_selected,ABC-XYZ count CX,2.0,2.0,0.0,0.0,True
-all_selected,ABC-XYZ count CY,5.0,5.0,0.0,0.0,True
-all_selected,ABC-XYZ count CZ,3.0,3.0,0.0,0.0,True
+all_selected,ABC-XYZ count CX,3.0,3.0,0.0,0.0,True
+all_selected,ABC-XYZ count CY,6.0,6.0,0.0,0.0,True
+all_selected,ABC-XYZ count CZ,1.0,1.0,0.0,0.0,True
 all_selected,Forecast WAPE Electronics naive,0.251655629139073,0.25165562913907286,1.6653345369377348e-16,1e-06,True
 all_selected,Forecast WAPE Electronics ma,0.262693156732892,0.26269315673289184,1.6653345369377348e-16,1e-06,True
 all_selected,Forecast WAPE Electronics snaive,0.251655629139073,0.25165562913907286,1.6653345369377348e-16,1e-06,True

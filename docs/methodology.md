@@ -33,7 +33,7 @@ The seven effects add up exactly to the change in contribution margin. A SKU tha
 
 - Window: the trailing 12 months before the as-of date (an assumption).
 - ABC: rank SKUs by revenue. A SKU is class A if the revenue share of all higher-ranked SKUs is below 80%, B if below 95%, else C. Using the share before the SKU means the SKU that crosses the line is still in the higher class. Version 1 used the share including the SKU, on a list that was not sorted.
-- XYZ: coefficient of variation (sample standard deviation / mean) of monthly demand over the last 24 months. X up to 0.40, Y up to 0.70, Z above. Demand is units sold plus lost units.
+- XYZ: coefficient of variation (sample standard deviation / mean) of monthly demand over the last 24 months, counting only the whole months in which the SKU was on sale. X up to 0.40, Y up to 0.70, Z above. Demand is units sold plus lost units.
 
 ## Inventory
 

@@ -12,7 +12,7 @@ FILT = "m_region,reg_c,m_channel,ch_c,m_category,cat_c"
 YEARSEL = 'm_year,">="&yr_lo,m_year,"<="&yr_hi'
 NM = 36                      # months in the data
 SM_C0 = 4                    # first month column (E) on Calc_SkuMonth
-SOLD_R0, LOST_R0, DEM_R0 = 4, 50, 96
+SOLD_R0, LOST_R0, DEM_R0, SALE_R0 = 4, 50, 96, 142
 NSKU = 42
 REGIONS = ["Helsinki", "Tampere", "Turku", "Oulu", "Kuopio"]
 
@@ -69,7 +69,7 @@ ASSUMPTIONS = [
     ("days_month", "Days in a month (for daily spread)", 30, INT, "Monthly standard deviation is divided by the square root of this to get a daily one."),
     ("months_year", "Months in a year", 12, INT, ""),
     ("dem_window", "Demand window for stock rules (months)", 12, INT, "Trailing months used for average demand, ABC revenue and turns."),
-    ("cv_window", "Window for demand variability (months)", 24, INT, "Trailing months used for the coefficient of variation in XYZ."),
+    ("cv_window", "Window for demand variability (months)", 24, INT, "Trailing months used for the coefficient of variation in XYZ. Only whole months on sale count."),
     ("lost_in_demand", "Count lost sales as demand (1 yes, 0 no)", 1, INT, "When 1, units customers wanted but could not buy are added to demand."),
     ("abc_a", "ABC: class A up to cumulative share", 0.80, PCT0, "A SKU is A if the share of revenue before it is below this."),
     ("abc_b", "ABC: class B up to cumulative share", 0.95, PCT0, "Same rule for B. The rest is C."),
@@ -302,6 +302,20 @@ def build_calc_skumonth(ctx: Ctx) -> None:
                     ws.write_formula(r, SM_C0 + k, f"={col}{SOLD_R0 + i + 1}+lost_in_demand*{col}{LOST_R0 + i + 1}", cell)
     ws.freeze_panes(4, 3)
 
+    # Demand again, blank outside the whole months the SKU was on sale. XYZ reads this block.
+    ws.write(SALE_R0 - 2, 0, "Demand in whole months on sale", ctx.h1())
+    ws.write_row(SALE_R0 - 1, 0, ["SKU", "Product", "Category"], ctx.head())
+    for k in range(NM):
+        ws.write_formula(SALE_R0 - 1, SM_C0 + k, f"={cn(SM_C0 + k)}$4", hdr)
+    for i in range(NSKU):
+        r = SALE_R0 + i
+        launch, disc = f"Data_Products!$L${i+2}", f"Data_Products!$M${i+2}"
+        for j, ref in enumerate("ABC"):
+            ws.write_formula(r, j, f"=Data_Products!${ref}${i+2}", ctx.cell())
+        for k in range(NM):
+            col = cn(SM_C0 + k)
+            ws.write_formula(r, SM_C0 + k, f'=IF(AND({col}$4>={launch},OR({disc}="",EOMONTH({col}$4,0)<={disc})),{col}{DEM_R0 + i + 1},"")', cell)
+
 
 def build_calc_sku(ctx: Ctx) -> None:
     ws = ctx.ws["Calc_Sku"]
@@ -323,7 +337,8 @@ def build_calc_sku(ctx: Ctx) -> None:
         r = 4 + i
         x = r + 1
         dem = f"Calc_SkuMonth!$E{DEM_R0 + i + 1}:${cn(SM_C0 + NM - 1)}{DEM_R0 + i + 1}"
-        cvr = f"INDEX({dem},n_months-cv_window+1):INDEX({dem},n_months)"
+        sale = f"Calc_SkuMonth!$E{SALE_R0 + i + 1}:${cn(SM_C0 + NM - 1)}{SALE_R0 + i + 1}"
+        cvr = f"INDEX({sale},n_months-cv_window+1):INDEX({sale},n_months)"
         wnd = f"INDEX({dem},n_months-dem_window+1):INDEX({dem},n_months)"
         lost = f"Calc_SkuMonth!$E{LOST_R0 + i + 1}:${cn(SM_C0 + NM - 1)}{LOST_R0 + i + 1}"
         ws.write_formula(r, 0, f"=Data_Products!$A${i+2}", ctx.cell())
