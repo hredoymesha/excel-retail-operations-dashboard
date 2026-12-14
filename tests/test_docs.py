@@ -1,4 +1,5 @@
 import re
+import zipfile
 from pathlib import Path
 
 import openpyxl
@@ -7,6 +8,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 NUMBER = re.compile(r"[-+]?\d[\d,]*\.?\d*%?")
+
+
+def series_names(chart: int) -> list[str]:
+    with zipfile.ZipFile(ROOT / "Excel_Retail_Operations_Dashboard_v2.xlsx") as book:
+        xml = book.read(f"xl/charts/chart{chart}.xml").decode("utf-8")
+    return re.findall(r"<c:ser>.*?<c:tx>\s*<c:v>(.*?)</c:v>", xml, re.S)
 
 
 def numbers(text: str) -> set[str]:
@@ -83,3 +90,27 @@ def test_the_holding_cost_cell_says_what_it_adds_up():
     assert cost.sum() == pytest.approx(value, abs=0.1)      # no other status carries a cost
     text = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
     assert f"shows the two together, {value:,.0f} euros" in text
+
+
+def test_the_obsolete_holding_cost_is_for_the_excess_units_only():
+    obsolete = output("reorder_points.csv").query("status == 'Obsolete stock'")
+    text = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
+    assert f"hold {obsolete.on_hand_end.sum():,.0f} units. About {obsolete.overstock_units.sum():,.0f} of them" in text
+
+
+def test_the_workbook_headings_say_what_they_show():
+    path = ROOT / "Excel_Retail_Operations_Dashboard_v2.xlsx"
+    book = openpyxl.load_workbook(path, read_only=True)          # a full load takes minutes
+    inventory = book["Inventory"]
+    assert inventory["U35"].value == inventory["D7"].value
+    assert inventory["T35"].value == "Units above ROP + EOQ"
+    with zipfile.ZipFile(path) as parts:                          # read-only mode has no merged cells
+        assert sum(b'<mergeCell ref="A14:I14"' in parts.read(n) for n in parts.namelist() if n.startswith("xl/worksheets/")) == 1
+    for sheet, cell in [("Products", "A12"), ("Scenarios", "E25"), ("Customers", "C29"), ("Returns", "J6"),
+                        ("Returns", "H18"), ("Returns", "J31"), ("Checks", "B7"), ("Checks", "B21"),
+                        ("Checks", "B26"), ("Checks", "B33"), ("Calc_Customers", "E4"), ("Calc_Sku", "D4"),
+                        ("Calc_Dashboard", "B41")]:
+        assert "before returns" in book[sheet][cell].value, (sheet, cell)
+    names = [series for chart in (1, 4, 7, 10, 11) for series in series_names(chart)]
+    book.close()
+    assert all("before returns" in name for name in names if "evenue" in name), names

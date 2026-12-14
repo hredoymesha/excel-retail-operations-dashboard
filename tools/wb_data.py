@@ -227,7 +227,7 @@ def build_calc_dashboard(ctx: Ctx) -> None:
     # trend block
     t0 = rd + len(derived) + 2
     ws.write(t0, 0, "Monthly trend for the reference year", ctx.h1())
-    ws.write_row(t0 + 1, 0, ["Month", "Revenue, reference year", "Revenue, year before", "Gross margin %, reference year"], hdr)
+    ws.write_row(t0 + 1, 0, ["Month", "Revenue before returns, reference year", "Revenue before returns, year before", "Gross margin %, reference year"], hdr)
     for k in range(12):
         r = t0 + 2 + k
         ws.write(r, 0, ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][k], cell)
@@ -239,7 +239,7 @@ def build_calc_dashboard(ctx: Ctx) -> None:
     # category and channel blocks
     c0 = t0 + 16
     ws.write(c0, 0, "Gross margin by category and channel (selected period)", ctx.h1())
-    ws.write_row(c0 + 1, 0, ["Group", "Revenue", "Cost of goods", "Gross margin %"], hdr)
+    ws.write_row(c0 + 1, 0, ["Group", "Revenue before returns", "Cost of goods", "Gross margin %"], hdr)
     for i, cat in enumerate(CATEGORIES):
         r = c0 + 2 + i
         ws.write(r, 0, cat, cell)
@@ -263,8 +263,8 @@ def build_calc_dashboard(ctx: Ctx) -> None:
     # SKU block
     s0 = ch0 + len(CHANNELS) + 2
     ws.write(s0, 0, "SKU measures under the selection", ctx.h1())
-    heads = ["SKU", "Product", "Revenue (period)", "Gross profit (period)", "Rank high to low", "Rank low to high (sold only)",
-             "Revenue, reference year", "Revenue, year before", "Cost, reference year", "Cost, year before",
+    heads = ["SKU", "Product", "Revenue before returns (period)", "Gross profit (period)", "Rank high to low", "Rank low to high (sold only)",
+             "Revenue before returns, reference year", "Revenue before returns, year before", "Cost, reference year", "Cost, year before",
              "Margin, reference year", "Margin, year before", "Margin change (pp)", "Eligible for margin list", "Rank of margin drop"]
     ws.write_row(s0 + 1, 0, heads, hdr)
     ws.set_row(s0 + 1, 42)
@@ -351,8 +351,8 @@ def build_calc_skumonth(ctx: Ctx) -> None:
 def build_calc_sku(ctx: Ctx) -> None:
     ws = ctx.ws["Calc_Sku"]
     ctx.banner(ws, "Working sheet: SKU measures", 24, "Trailing-window revenue, ABC and XYZ classes, and demand statistics. Formulas only.")
-    heads = ["SKU", "Product", "Category", "Revenue (window)", "Cost of goods (window)", "Units sold (window)",
-             "Returned units (window)", "Gross profit (window)", "Revenue rank", "CV of monthly demand", "Mean monthly demand (window)",
+    heads = ["SKU", "Product", "Category", "Revenue before returns (window)", "Cost of goods (window)", "Units sold (window)",
+             "Returned units (window)", "Gross profit (window)", "Revenue before returns rank", "CV of monthly demand", "Mean monthly demand (window)",
              "SD monthly demand (window)", "Demand in window", "ABC class", "XYZ class", "ABC-XYZ", "Average net price",
              "Gross margin %", "Return rate", "Demand per day", "Share before this SKU", "Lost units (window)"]
     ws.write_row(3, 0, heads, ctx.head())

@@ -16,7 +16,7 @@ def build_forecast(ctx: Ctx) -> None:
     ctx.banner(ws, "Forecast", 12, "Monthly demand by category. Four methods are tested on the last months of data and the best one per category forecasts the next twelve.")
     ctx.back_link(ws)
     ws.set_column(0, 0, 24)
-    ws.set_column(1, 1, 30)
+    ws.set_column(1, 1, 32)
     ws.set_column(2, 29, 12)
     ws.set_column(5, 5, 26)
     cats = CATEGORIES
@@ -330,7 +330,7 @@ def build_scenarios(ctx: Ctx) -> None:
     # comparison
     S0 = C0 + NC + 3
     ws.write(S0 - 1, 0, "All scenarios side by side", ctx.h1())
-    ws.write_row(S0, 0, ["Scenario", "Revenue before returns", "Gross profit", "Gross margin %", "Revenue vs base", "Gross profit vs base", "Stock-out risk (revenue-weighted)", "SKUs above the risk limit"], hdr)
+    ws.write_row(S0, 0, ["Scenario", "Revenue before returns", "Gross profit", "Gross margin %", "Revenue before returns vs base", "Gross profit vs base", "Stock-out risk (revenue-weighted)", "SKUs above the risk limit"], hdr)
     ws.set_row(S0, 44)
     for si, s in enumerate(SCN):
         r = S0 + 1 + si
@@ -362,7 +362,7 @@ def build_scenarios(ctx: Ctx) -> None:
     # chart
     ch = ctx.wb.add_chart({"type": "column"})
     cats = f"=Scenarios!$A${S0+2}:$A${S0+1+len(SCN)}"
-    ch.add_series({"name": "Revenue", "categories": cats, "values": f"=Scenarios!$B${S0+2}:$B${S0+1+len(SCN)}", "fill": {"color": PAL["navy"]}, "gap": 60})
+    ch.add_series({"name": "Revenue before returns", "categories": cats, "values": f"=Scenarios!$B${S0+2}:$B${S0+1+len(SCN)}", "fill": {"color": PAL["navy"]}, "gap": 60})
     ch.add_series({"name": "Gross profit", "categories": cats, "values": f"=Scenarios!$C${S0+2}:$C${S0+1+len(SCN)}", "fill": {"color": PAL["teal"]}})
     ln = ctx.wb.add_chart({"type": "line"})
     ln.add_series({"name": "Stock-out risk (right axis)", "categories": cats, "values": f"=Scenarios!$G${S0+2}:$G${S0+1+len(SCN)}", "y2_axis": True,

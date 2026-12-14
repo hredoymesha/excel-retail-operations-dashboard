@@ -41,7 +41,7 @@ def build_checks(ctx: Ctx) -> None:
     }
     rows = [
         # label, workbook formula, expected formula, number format, mode, note
-        ("Net revenue in the workbook equals the CSV total", f"={total}", f"={ct(2)}", EUR, "eq", "Control totals are on Data_Control."),
+        ("Net revenue before returns in the workbook equals the CSV total", f"={total}", f"={ct(2)}", EUR, "eq", "Control totals are on Data_Control."),
         ("Units sold equal the CSV total", "=SUM(m_units)", f"={ct(1)}", INT, "eq", ""),
         ("Order lines equal the CSV row count", "=SUM(m_order_lines)", f"={ct(0)}", INT, "eq", "Row counts of sales_lines.csv."),
         ("Cost of goods equals the CSV total", "=SUM(m_cogs)", f"={ct(3)}", EUR, "eq", ""),
@@ -55,19 +55,19 @@ def build_checks(ctx: Ctx) -> None:
         ("Channels add up to the total", "=" + _sumif_parts("m_net_revenue", "m_channel", CHANNELS), f"={total}", EUR, "eq", ""),
         ("Categories add up to the total", "=" + _sumif_parts("m_net_revenue", "m_category", CATEGORIES), f"={total}", EUR, "eq", ""),
         ("SKUs add up to the total (Returns sheet)", f"={r['ret_sku_revenue']}", f"={total}", EUR, "eq", ""),
-        ("Dashboard revenue equals an independent SUMPRODUCT with the same drop-downs", f"={r['kpi_net_revenue']}", f"={dash}", EUR, "eq", "Changes with the selectors, so test it with other selections too."),
+        ("Dashboard revenue before returns equals an independent SUMPRODUCT with the same drop-downs", f"={r['kpi_net_revenue']}", f"={dash}", EUR, "eq", "Changes with the selectors, so test it with other selections too."),
         ("Contribution margin equals the sum of the profit and loss lines", f"={r['pl_cm']}", f"={cm_lines}", EUR, "eq", ""),
         ("Margin bridge closes: reference year equals year before plus all effects", f"={r['bridge_cm_ref']}", f"={r['bridge_cm_ref']}-{r['bridge_gap']}", EUR, "eq", ""),
         ("Bridge end point equals the SKU working table total", f"={r['bridge_cm_ref']}", f"={r['bridge_cm_work']}", EUR, "eq", ""),
         ("ABC-XYZ matrix counts every SKU", f"={r['abc_total']}", "=COUNTA(p_sku)", INT, "eq", ""),
-        ("ABC-XYZ revenue shares add up to 100%", f"={r['abc_share_total']}", "=1", PCT, "ratio", ""),
+        ("ABC-XYZ shares of revenue before returns add up to 100%", f"={r['abc_share_total']}", "=1", PCT, "ratio", ""),
         ("Inventory status counts add up to the number of SKUs", f"={r['inv_status_total']}", "=COUNTA(p_sku)", INT, "eq", ""),
         ("No negative stock on hand or on order", "=MIN(MIN(p_on_hand_end),MIN(p_on_order_end))", "=0", INT, "ge", "Must be zero or more."),
         ("Hold-out months in the forecast test equal the assumption", f'=COUNTIF({r["fc_hold_actual_first"].split("!")[0]}!$C${fc["R_HOLD"]+2}:$H${fc["R_HOLD"]+2},">0")', "=holdout", INT, "eq", ""),
         ("Forecast for the next 12 months is not negative", f"={r['fc_total_next12']}", "=0", INT, "ge", ""),
         ("Cohort sizes add up to consumers who bought", f"={r['cohort_size_sum']}", f"={r['consumers_bought']}", INT, "eq", ""),
         ("RFM segments add up to consumers who bought", f"={r['rfm_total']}", f"={r['consumers_bought']}", INT, "eq", ""),
-        ("Base scenario revenue equals trailing-window revenue", f"={r['scn_base_rev']}", f"=SUM(Calc_Sku!$D$5:$D${4+NSKU})", EUR, "eq", ""),
+        ("Base scenario revenue before returns equals trailing-window revenue", f"={r['scn_base_rev']}", f"=SUM(Calc_Sku!$D$5:$D${4+NSKU})", EUR, "eq", ""),
         ("Refunds by SKU add up to total refunds", f"={r['ret_sku_refunds']}", "=SUM(m_refund_amount)", EUR, "eq", ""),
         ("Refunds by category add up to total refunds", f"={r['ret_refund_total']}", "=SUM(m_refund_amount)", EUR, "eq", ""),
     ]
@@ -152,7 +152,7 @@ def build_start(ctx: Ctx) -> None:
         ("How to use it", "Start on the Dashboard and try the yellow drop-downs. The sheet map below says what is where. Change the yellow input cells on Assumptions or Scenarios and watch the numbers move. Checks tells you whether everything still adds up."),
         ("Excel versions", "Works in Excel 2010 or later and needs nothing from Microsoft 365. LibreOffice opens it too. It has only been tried in desktop Excel on Windows and in LibreOffice."),
         ("Calculation", "Every number is a formula over the Data_ sheets. The first open can take a few seconds. If nothing updates, press F9, because Excel may be on manual calculation."),
-        ("Version", f"2.0, built {dt.date.today():%d %B %Y}. Version 1 is kept in the folder v1."),
+        ("Version", f"2.0, built {dt.date.today():%d %B %Y}. Version 1 is in the v1 folder."),
     ]
     r = 3
     for k, v in rows:

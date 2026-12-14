@@ -77,7 +77,7 @@ def build_dashboard(ctx: Ctx) -> None:
     top0 = s2 + 4
     wsc = ctx.ws[cd]
     wsc.write(top0 - 1, 0, "Top and bottom five and attention lists", ctx.h1())
-    wsc.write_row(top0, 0, ["Rank", "Top product", "Top revenue", "Bottom product", "Bottom revenue", "Margin-drop product", "Margin change", "Margin-drop revenue"], ctx.head())
+    wsc.write_row(top0, 0, ["Rank", "Top product", "Top revenue before returns", "Bottom product", "Bottom revenue before returns", "Margin-drop product", "Margin change", "Margin-drop revenue before returns"], ctx.head())
     for j in range(5):
         r = top0 + 1 + j
         x = r + 1
@@ -102,9 +102,9 @@ def build_dashboard(ctx: Ctx) -> None:
 
     cats = f"='{cd}'!$A${t1+1}:$A${t2+1}"
     ch1 = chart("column", "Monthly revenue before returns and gross margin")
-    ch1.add_series({"name": "Revenue, reference year", "categories": cats, "values": f"='{cd}'!$B${t1+1}:$B${t2+1}",
+    ch1.add_series({"name": "Revenue before returns, reference year", "categories": cats, "values": f"='{cd}'!$B${t1+1}:$B${t2+1}",
                     "fill": {"color": PAL["navy"]}, "gap": 60})
-    ch1.add_series({"name": "Revenue, year before", "categories": cats, "values": f"='{cd}'!$C${t1+1}:$C${t2+1}",
+    ch1.add_series({"name": "Revenue before returns, year before", "categories": cats, "values": f"='{cd}'!$C${t1+1}:$C${t2+1}",
                     "fill": {"color": PAL["sky"]}})
     ln = ctx.wb.add_chart({"type": "line"})
     ln.add_series({"name": "Gross margin % (right axis)", "categories": cats, "values": f"='{cd}'!$D${t1+1}:$D${t2+1}",
@@ -137,7 +137,7 @@ def build_dashboard(ctx: Ctx) -> None:
     ws.insert_chart(28, 1, ch3, {"y_offset": 6})
 
     ch4 = chart("bar", "Top five products by revenue before returns")
-    ch4.add_series({"name": "Revenue", "categories": f"='{cd}'!$B${top0+2}:$B${top0+6}", "values": f"='{cd}'!$C${top0+2}:$C${top0+6}",
+    ch4.add_series({"name": "Revenue before returns", "categories": f"='{cd}'!$B${top0+2}:$B${top0+6}", "values": f"='{cd}'!$C${top0+2}:$C${top0+6}",
                     "fill": {"color": PAL["navy"]}, "data_labels": {"value": True, "num_format": "#,##0", "font": {"size": 9}}})
     ch4.set_legend({"none": True})
     ch4.set_y_axis({"reverse": True})

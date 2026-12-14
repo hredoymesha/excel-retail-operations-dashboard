@@ -14,6 +14,8 @@
 - The function list in the manual steps now includes `EOMONTH`, 48 functions in all, and the promotion result is described as not tested against noise.
 - The 5,904 euros on the Inventory sheet is now labelled as the holding cost of overstock and obsolete stock together, and has a test.
 - More headings and chart titles that show revenue now say before returns.
+- Correction: the 2,616 euros for the three discontinued SKUs is the yearly holding cost of about 361 units above the reorder point plus one order quantity, not of all 690 units.
+- The note under the RFM segments and a few cut-off names and labels now show in full, more revenue headings and chart legends say before returns, and two Inventory column headings now say what they add up.
 
 ## 2.0, November 2026
 

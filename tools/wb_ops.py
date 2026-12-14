@@ -63,6 +63,7 @@ def build_profit(ctx: Ctx) -> None:
     ws.write_formula(2, 2, '="Showing "&IF(sel_year="All","all years",sel_year)&", region "&sel_region&", channel "&sel_channel&", category "&sel_category', ctx.fmt(italic=True, font_color=PAL["slate"]))
     ws.set_column(0, 0, 54)
     ws.set_column(1, 4, 15)
+    ws.set_column(1, 1, 23)          # product names in the SKU bridge table
     ws.set_column(5, 5, 12)
     ws.set_column(6, 13, 14)
     ws.set_column(14, 33, 12)
@@ -249,7 +250,7 @@ def build_products(ctx: Ctx) -> None:
     T0 = 12
     heads = ["Rank", "SKU", "Product", "Category", "Revenue before returns (window)", "Share", "Cumulative share", "ABC", "XYZ", "Class",
              "Gross margin %", "Return rate", "Lost units", "Days of cover", "Stock status", "Row in Calc_Sku"]
-    ws.write(T0 - 1, 0, "SKU scorecard, sorted by revenue", ctx.h1())
+    ws.write(T0 - 1, 0, "SKU scorecard, sorted by revenue before returns", ctx.h1())
     ws.write_row(T0, 0, heads, ctx.head())
     ws.set_row(T0, 32)
     fr = T0 + 2
@@ -283,7 +284,7 @@ def build_products(ctx: Ctx) -> None:
     ctx.sc_rows = (T0 + 1, lr - 1)
 
     ch = ctx.wb.add_chart({"type": "column"})
-    ch.add_series({"name": "Revenue", "categories": f"=Products!$B${fr}:$B${lr}", "values": f"=Products!$E${fr}:$E${lr}",
+    ch.add_series({"name": "Revenue before returns", "categories": f"=Products!$B${fr}:$B${lr}", "values": f"=Products!$E${fr}:$E${lr}",
                    "fill": {"color": PAL["navy"]}, "gap": 40})
     ln = ctx.wb.add_chart({"type": "line"})
     ln.add_series({"name": "Cumulative share (right axis)", "categories": f"=Products!$B${fr}:$B${lr}", "values": f"=Products!$G${fr}:$G${lr}",
@@ -317,11 +318,11 @@ def build_inventory(ctx: Ctx) -> None:
     M0 = 34
     heads = ["SKU", "Product", "Category", "Stocking policy", "On hand", "On order", "Stock position", "Unit cost", "Lead time (days)",
              "Lead time SD", "Min order qty", "Demand per day", "SD of daily demand", "Safety stock", "Reorder point", "Economic order qty",
-             "Days of cover", "Inventory turns", "GMROI", "Overstock units", "Overstock cost per year", "Lost units (window)",
+             "Days of cover", "Inventory turns", "GMROI", "Units above ROP + EOQ", "Holding cost of overstock and obsolete stock", "Lost units (window)",
              "Estimated lost revenue", "Status", "Suggested order qty", "Urgency (cover / lead time)", "Urgency rank"]
     ws.write(M0 - 1, 0, "All SKUs", ctx.h1())
     ws.write_row(M0, 0, heads, ctx.head())
-    ws.set_row(M0, 44)
+    ws.set_row(M0, 52)
     f, l = M0 + 2, M0 + 1 + NS
     ctx.inv_main = (M0 + 1, M0 + NS)
     for i in range(NS):

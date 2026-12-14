@@ -44,7 +44,7 @@ The seven effects add up exactly to the change in contribution margin. A SKU tha
 - Reorder point = daily demand x protection period + safety stock.
 - Economic order quantity = square root of (2 x yearly demand x order cost / (holding rate x unit cost)), rounded up to a multiple of the minimum order quantity and never below it.
 - Days of cover = stock on hand / daily demand. Turns = yearly cost of goods / (average stock x unit cost). GMROI = yearly gross profit / (average stock x unit cost).
-- Overstock units = stock on hand - (reorder point + economic order quantity). Overstock cost = those units x unit cost x holding rate.
+- Overstock units = stock on hand - (reorder point + economic order quantity). Overstock cost = those units x unit cost x holding rate. The same sum is done for obsolete SKUs, so their figure covers only the units above that level, not all of their stock.
 - Estimated lost revenue = lost units x average net price in the window.
 - Status, in this order: Obsolete stock or Discontinued if the SKU has a discontinued date; Reorder now if stock on hand plus on order is at or below the reorder point; Stock-out risk if days of cover are below the lead time; Overstock if cover is above the limit; else OK.
 - Suggested order = the larger of the minimum order and (reorder point + economic order quantity - stock position), rounded up to the minimum order.

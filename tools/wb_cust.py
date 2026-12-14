@@ -13,7 +13,7 @@ SEGMENTS = ["Champions", "Loyal", "New or recent", "At risk", "Lost or hibernati
 def build_calc_customers(ctx: Ctx, n: int) -> None:
     ws = ctx.ws["Calc_Customers"]
     ctx.banner(ws, "Working sheet: RFM scores", 10, "One row per customer, in the same order as Data_Customers. Formulas only.")
-    ws.write_row(3, 0, ["Customer", "Scored (1 yes)", "Days since last order", "Orders", "Net revenue", "R score", "F score", "M score", "Segment", "RFM code"], ctx.head())
+    ws.write_row(3, 0, ["Customer", "Scored (1 yes)", "Days since last order", "Orders", "Revenue before returns", "R score", "F score", "M score", "Segment", "RFM code"], ctx.head())
     ws.set_row(3, 32)
     ws.set_column(0, 9, 14)
     ws.set_column(8, 8, 22)
@@ -43,7 +43,7 @@ def build_customers(ctx: Ctx) -> None:
     ws = ctx.ws["Customers"]
     ctx.banner(ws, "Customers", 14, "RFM scores and segments, repeat purchase, monthly cohort retention and a simple lifetime value. Business accounts are left out of RFM.")
     ctx.back_link(ws)
-    ws.set_column(0, 0, 26)
+    ws.set_column(0, 0, 36)
     ws.set_column(1, 8, 13)
     ws.set_column(9, 14, 13)
     ws.set_column(15, 30, 7.5)
@@ -89,8 +89,8 @@ def build_customers(ctx: Ctx) -> None:
     ws.write_formula(rt, 3, f"=SUM(D{S0+3}:D{rt})", ctx.cell(EUR, bold=True))
     ws.write_formula(rt, 4, f"=SUM(E{S0+3}:E{rt})", ctx.cell(PCT, bold=True))
     ctx.refs["rfm_total"] = absref("Customers", rt, 1)
-    ws.write(rt + 1, 0, "Champions: recent and frequent. Loyal: good on both. New or recent: recent, few orders. At risk: quiet for a while but used to order often. Lost or hibernating: quiet and rare.", ctx.note())
-    ws.set_row(rt + 1, 42)
+    ws.merge_range(rt + 1, 0, rt + 1, 8, "Champions: recent and frequent. Loyal: good on both. New or recent: recent, few orders. At risk: quiet for a while but used to order often. Lost or hibernating: quiet and rare.", ctx.note())
+    ws.set_row(rt + 1, 30)
 
     # repeat purchase
     P0 = rt + 4
@@ -119,7 +119,7 @@ def build_customers(ctx: Ctx) -> None:
           f"-{nonw('refund_amount')}+{nonw('restock_cogs')}-{nonw('return_shipping')})/{nonw('net_revenue')}")
     items = [
         ("Consumers who bought", '=COUNTIFS(cu_customer_type,"Consumer",cu_orders,">0")', INT, "Customers with at least one order."),
-        ("Average order value", '=SUMIFS(cu_net_revenue,cu_customer_type,"Consumer")/SUMIFS(cu_orders,cu_customer_type,"Consumer")', EUR, "Net revenue divided by orders."),
+        ("Average order value", '=SUMIFS(cu_net_revenue,cu_customer_type,"Consumer")/SUMIFS(cu_orders,cu_customer_type,"Consumer")', EUR, "Net revenue before returns divided by orders."),
         ("Orders per active customer-year", '=SUMIFS(cu_orders,cu_customer_type,"Consumer")/(SUMIFS(cu_active_2023,cu_customer_type,"Consumer")+SUMIFS(cu_active_2024,cu_customer_type,"Consumer")+SUMIFS(cu_active_2025,cu_customer_type,"Consumer"))', DEC2, "Orders divided by the number of years each customer ordered in."),
         ("Contribution margin on consumer channels", cm, PCT, "After shipping, payment and platform fees and returns. Wholesale left out."),
         ("Yearly retention", '=COUNTIFS(cu_customer_type,"Consumer",cu_active_2024,1,cu_active_2025,1)/COUNTIFS(cu_customer_type,"Consumer",cu_active_2024,1)', PCT, "Share of customers active in 2024 who ordered again in 2025."),
@@ -167,7 +167,7 @@ def build_customers(ctx: Ctx) -> None:
     ctx.cust = dict(S0=S0, P0=P0, V0=V0, H0=H0, K0=K0)
 
     ch = ctx.wb.add_chart({"type": "bar"})
-    ch.add_series({"name": "Share of revenue", "categories": f"=Customers!$A${S0+3}:$A${S0+2+len(SEGMENTS)}", "values": f"=Customers!$E${S0+3}:$E${S0+2+len(SEGMENTS)}",
+    ch.add_series({"name": "Share of revenue before returns", "categories": f"=Customers!$A${S0+3}:$A${S0+2+len(SEGMENTS)}", "values": f"=Customers!$E${S0+3}:$E${S0+2+len(SEGMENTS)}",
                    "fill": {"color": PAL["navy"]}, "data_labels": {"value": True, "num_format": "0%", "font": {"size": 9}}})
     ch.set_title({"name": "Share of revenue before returns by RFM segment", "name_font": {"size": 11, "bold": True, "color": PAL["navy"]}})
     ch.set_legend({"none": True})
@@ -294,7 +294,7 @@ def build_returns(ctx: Ctx) -> None:
     # category table
     C0 = 4
     ws.write(C0, 0, "By category", ctx.h1())
-    ws.write_row(C0 + 1, 0, ["", "Category", "", "Units sold", "Units returned", "Return rate", "Refunds", "Cost of returns", "Net revenue before returns", "Cost of returns % of revenue"], hdr)
+    ws.write_row(C0 + 1, 0, ["", "Category", "", "Units sold", "Units returned", "Return rate", "Refunds", "Cost of returns", "Net revenue before returns", "Cost of returns % of revenue before returns"], hdr)
     ws.set_row(C0 + 1, 44)
     for j, cat in enumerate(CATEGORIES + ["All"]):
         r = C0 + 2 + j
@@ -321,7 +321,7 @@ def build_returns(ctx: Ctx) -> None:
     T0 = 30
     f, l = T0 + 2, T0 + 1 + NSKU
     ws.write(T0 - 1, 0, "By SKU", ctx.h1())
-    ws.write_row(T0, 0, ["SKU", "Product", "Category", "Units sold", "Units returned", "Return rate", "Refunds", "Cost of returns", "Net revenue before returns", "Cost of returns % of revenue", "Enough sales (1 yes)", "Rank by return rate"], hdr)
+    ws.write_row(T0, 0, ["SKU", "Product", "Category", "Units sold", "Units returned", "Return rate", "Refunds", "Cost of returns", "Net revenue before returns", "Cost of returns % of revenue before returns", "Enough sales (1 yes)", "Rank by return rate"], hdr)
     ws.set_row(T0, 44)
     for i in range(NSKU):
         r = T0 + 1 + i
@@ -346,7 +346,7 @@ def build_returns(ctx: Ctx) -> None:
     # top 10
     L0 = C0 + 12
     ws.write(L0, 0, "Top 10 problem SKUs (highest return rate, with enough sales)", ctx.h1())
-    ws.write_row(L0 + 1, 0, ["Rank", "Product", "Category", "Units sold", "Units returned", "Return rate", "Cost of returns", "Cost of returns % of revenue"], hdr)
+    ws.write_row(L0 + 1, 0, ["Rank", "Product", "Category", "Units sold", "Units returned", "Return rate", "Cost of returns", "Cost of returns % of revenue before returns"], hdr)
     ws.set_row(L0 + 1, 44)
     for k in range(10):
         r = L0 + 2 + k
