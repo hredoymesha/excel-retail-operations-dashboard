@@ -1,0 +1,7 @@
+segment,customers,revenue,orders,days_since_last_order,share_of_customers_pct,share_of_revenue_pct
+Champions,428,179318.20,8.14,72.57,19.31,40.21
+At risk,403,104928.88,5.43,644.18,18.18,23.53
+Loyal,317,84195.04,5.32,221.86,14.30,18.88
+Lost or hibernating,483,33235.37,1.39,732.22,21.79,7.45
+New or recent,363,27103.73,1.45,78.68,16.37,6.08
+Needs attention,223,17151.47,1.39,290.14,10.06,3.85
