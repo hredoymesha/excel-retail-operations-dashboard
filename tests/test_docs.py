@@ -1,6 +1,7 @@
 import re
 from pathlib import Path
 
+import openpyxl
 import pandas as pd
 import pytest
 
@@ -69,3 +70,16 @@ def test_walkthrough_holding_costs_match_the_reorder_output():
     text = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
     assert f"holding cost of about {cost['Overstock']:,.0f} euros" in text
     assert f"another {cost['Obsolete stock']:,.0f} euros" in text
+
+
+def test_the_holding_cost_cell_says_what_it_adds_up():
+    book = openpyxl.load_workbook(ROOT / "Excel_Retail_Operations_Dashboard_v2.xlsx", read_only=True, data_only=True)
+    sheet = book["Inventory"]
+    label, value = sheet["D7"].value, sheet["G7"].value
+    book.close()
+    cost = output("reorder_points.csv").groupby("status").overstock_cost.sum()
+    assert label == "Holding cost of overstock and obsolete stock"
+    assert value == pytest.approx(cost["Overstock"] + cost["Obsolete stock"], abs=0.1)     # the csv is rounded per SKU
+    assert cost.sum() == pytest.approx(value, abs=0.1)      # no other status carries a cost
+    text = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
+    assert f"shows the two together, {value:,.0f} euros" in text

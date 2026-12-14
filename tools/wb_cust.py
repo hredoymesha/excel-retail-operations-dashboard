@@ -56,7 +56,7 @@ def build_customers(ctx: Ctx) -> None:
     # RFM cutoffs
     K0 = 4
     ws.write(K0, 9, "Score cut-offs (percentiles of scored customers)", ctx.h1())
-    ws.write_row(K0 + 1, 9, ["Step", "Recency (days)", "Orders", "Net revenue"], hdr)
+    ws.write_row(K0 + 1, 9, ["Step", "Recency (days)", "Orders", "Revenue before returns"], hdr)
     for j in range(9):
         r = K0 + 2 + j
         ws.write(r, 9, j + 1, ctx.cell("0", align="center"))
@@ -69,8 +69,8 @@ def build_customers(ctx: Ctx) -> None:
     # segments
     S0 = 4
     ws.write(S0, 0, "RFM segments", ctx.h1())
-    ws.write_row(S0 + 1, 0, ["Segment", "Customers", "Share of customers", "Revenue before returns", "Share of revenue", "Orders per customer", "Days since last order"], hdr)
-    ws.set_row(S0 + 1, 32)
+    ws.write_row(S0 + 1, 0, ["Segment", "Customers", "Share of customers", "Revenue before returns", "Share of revenue before returns", "Orders per customer", "Days since last order"], hdr)
+    ws.set_row(S0 + 1, 46)
     sg = cr("I")
     for i, seg in enumerate(SEGMENTS):
         r = S0 + 2 + i
@@ -169,7 +169,7 @@ def build_customers(ctx: Ctx) -> None:
     ch = ctx.wb.add_chart({"type": "bar"})
     ch.add_series({"name": "Share of revenue", "categories": f"=Customers!$A${S0+3}:$A${S0+2+len(SEGMENTS)}", "values": f"=Customers!$E${S0+3}:$E${S0+2+len(SEGMENTS)}",
                    "fill": {"color": PAL["navy"]}, "data_labels": {"value": True, "num_format": "0%", "font": {"size": 9}}})
-    ch.set_title({"name": "Share of revenue by RFM segment", "name_font": {"size": 11, "bold": True, "color": PAL["navy"]}})
+    ch.set_title({"name": "Share of revenue before returns by RFM segment", "name_font": {"size": 11, "bold": True, "color": PAL["navy"]}})
     ch.set_legend({"none": True})
     ch.set_y_axis({"reverse": True})
     ch.set_x_axis({"num_format": "0%", "major_gridlines": {"visible": True, "line": {"color": "#E3E8EE"}}})

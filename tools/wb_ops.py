@@ -69,7 +69,8 @@ def build_profit(ctx: Ctx) -> None:
     k = ctx.kpi_rows
     cd = "Calc_Dashboard"
     ws.write(4, 0, "Profit and loss for the selected period", ctx.h1())
-    ws.write_row(5, 0, ["Item", "Selected period", "% of net revenue", "A year earlier", "Change"], ctx.head())
+    ws.write_row(5, 0, ["Item", "Selected period", "% of net revenue before returns", "A year earlier", "Change"], ctx.head())
+    ws.set_row(5, 30)
     items = [
         ("List value (units x list price)", "list_value", 1, False),
         ("Discounts", "discount_value", -1, False),
@@ -105,7 +106,7 @@ def build_profit(ctx: Ctx) -> None:
 
     pl = lambda key: f"B{rowof[key]+1}"
     wf = [("List value", f"={pl('list_value')}", True), ("Discounts", f"={pl('discount_value')}", False),
-          ("Net revenue", f"={pl('net_revenue')}", True), ("Cost of goods", f"={pl('cogs')}", False),
+          ("Net revenue before returns", f"={pl('net_revenue')}", True), ("Cost of goods", f"={pl('cogs')}", False),
           ("Gross profit", f"={pl('gross_profit')}", True), ("Shipping", f"={pl('shipping')}", False),
           ("Payment fees", f"={pl('payment_fee')}", False), ("Marketplace fees", f"={pl('platform_fee')}", False),
           ("Returns (net)", f"={pl('refund_amount')}+{pl('restock_cogs')}+{pl('return_shipping')}", False),
@@ -221,9 +222,9 @@ def build_products(ctx: Ctx) -> None:
     cs = "Calc_Sku"
     f5, l5 = 5, 4 + NS
     rng = lambda col: f"{cs}!${col}${f5}:${col}${l5}"
-    ws.write(3, 0, "ABC-XYZ matrix: number of SKUs, and share of revenue", ctx.h1())
+    ws.write(3, 0, "ABC-XYZ matrix: number of SKUs, and share of revenue before returns", ctx.h1())
     ws.write(4, 2, "Count of SKUs", ctx.head())
-    ws.write(4, 8, "Share of revenue", ctx.head())
+    ws.write(4, 8, "Share of revenue before returns", ctx.head())
     for blk, c0 in (("n", 3), ("s", 9)):
         ws.write(5, c0 - 1, "", ctx.head())
         for j, z in enumerate("XYZ"):
@@ -288,7 +289,7 @@ def build_products(ctx: Ctx) -> None:
     ln.add_series({"name": "Cumulative share (right axis)", "categories": f"=Products!$B${fr}:$B${lr}", "values": f"=Products!$G${fr}:$G${lr}",
                    "y2_axis": True, "line": {"color": PAL["amber"], "width": 2.25}})
     ch.combine(ln)
-    ch.set_title({"name": "Pareto chart: revenue by SKU", "name_font": {"size": 11, "bold": True, "color": PAL["navy"]}})
+    ch.set_title({"name": "Pareto chart: revenue before returns by SKU", "name_font": {"size": 11, "bold": True, "color": PAL["navy"]}})
     ch.set_y_axis({"num_format": "#,##0", "num_font": {"size": 9}, "major_gridlines": {"visible": True, "line": {"color": "#E3E8EE"}}})
     ln.set_y2_axis({"num_format": "0%", "min": 0, "max": 1, "num_font": {"size": 9}})
     ch.set_x_axis({"num_font": {"size": 7, "rotation": -90}})
@@ -381,7 +382,7 @@ def build_inventory(ctx: Ctx) -> None:
     ws.merge_range(4, 3, 4, 5, "Measure", ctx.head())
     ws.write(4, 6, "Value", ctx.head())
     meas = [("Stock value at cost", f"=SUMPRODUCT({ctx.refs['inv_onhand_rng']},{ctx.refs['inv_cost_rng']})", EUR),
-            ("Overstock cost per year", f"=SUM(Inventory!$U${l-NS+1}:$U${l})", EUR),
+            ("Holding cost of overstock and obsolete stock", f"=SUM(Inventory!$U${l-NS+1}:$U${l})", EUR),
             ("Estimated lost revenue in the window", f"=SUM(Inventory!$W${l-NS+1}:$W${l})", EUR),
             ("Service level used", "=svc_level", PCT),
             ("Order-up-to rule", '="ROP + EOQ"', None)]

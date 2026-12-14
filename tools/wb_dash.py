@@ -101,7 +101,7 @@ def build_dashboard(ctx: Ctx) -> None:
         return ch
 
     cats = f"='{cd}'!$A${t1+1}:$A${t2+1}"
-    ch1 = chart("column", "Monthly revenue and gross margin")
+    ch1 = chart("column", "Monthly revenue before returns and gross margin")
     ch1.add_series({"name": "Revenue, reference year", "categories": cats, "values": f"='{cd}'!$B${t1+1}:$B${t2+1}",
                     "fill": {"color": PAL["navy"]}, "gap": 60})
     ch1.add_series({"name": "Revenue, year before", "categories": cats, "values": f"='{cd}'!$C${t1+1}:$C${t2+1}",
@@ -136,7 +136,7 @@ def build_dashboard(ctx: Ctx) -> None:
     ch3.set_size({"width": 400, "height": 300})
     ws.insert_chart(28, 1, ch3, {"y_offset": 6})
 
-    ch4 = chart("bar", "Top five products by revenue")
+    ch4 = chart("bar", "Top five products by revenue before returns")
     ch4.add_series({"name": "Revenue", "categories": f"='{cd}'!$B${top0+2}:$B${top0+6}", "values": f"='{cd}'!$C${top0+2}:$C${top0+6}",
                     "fill": {"color": PAL["navy"]}, "data_labels": {"value": True, "num_format": "#,##0", "font": {"size": 9}}})
     ch4.set_legend({"none": True})
@@ -165,8 +165,8 @@ def build_dashboard(ctx: Ctx) -> None:
         ws.write_formula(row, col, formula, fm)
 
     T = 45
-    block(T, 1, "Top five products by revenue", ["#", "Product", "Revenue before returns"], [1, 3, 2])
-    block(T, 7, "Bottom five products by revenue (with sales)", ["#", "Product", "Revenue before returns"], [1, 3, 2])
+    block(T, 1, "Top five products by revenue before returns", ["#", "Product", "Revenue before returns"], [1, 3, 2])
+    block(T, 7, "Bottom five products by revenue before returns (with sales)", ["#", "Product", "Revenue before returns"], [1, 3, 2])
     for j in range(5):
         r = T + 2 + j
         src = ctx.top_rows[0] + j + 1

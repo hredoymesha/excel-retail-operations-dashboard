@@ -16,3 +16,6 @@ env/
 
 # scratch space
 tmp/
+
+# output of tools/build_workbook.py
+Excel_Retail_Operations_Dashboard_v2_built.xlsx

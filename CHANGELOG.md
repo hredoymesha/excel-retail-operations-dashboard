@@ -11,6 +11,9 @@
 - The walkthrough gave 5,904 euros as the holding cost of the ten overstocked SKUs. That figure included three obsolete SKUs. The ten cost 3,288 euros and the three 2,616.
 - Revenue figures on the report sheets are now labelled as before returns. No formula changed.
 - The README Limits figures and the walkthrough holding costs now have tests.
+- The function list in the manual steps now includes `EOMONTH`, 48 functions in all, and the promotion result is described as not tested against noise.
+- The 5,904 euros on the Inventory sheet is now labelled as the holding cost of overstock and obsolete stock together, and has a test.
+- More headings and chart titles that show revenue now say before returns.
 
 ## 2.0, November 2026
 
