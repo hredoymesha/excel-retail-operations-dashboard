@@ -130,7 +130,7 @@ INPUT_RULES = [
 
 def build_assumptions(ctx: Ctx) -> None:
     ws = ctx.ws["Assumptions"]
-    ctx.banner(ws, "Assumptions", 5, "Blue cells on yellow are inputs. Change them and every sheet updates. Nothing else in the workbook is typed in.")
+    ctx.banner(ws, "Assumptions", 5, "Blue cells on yellow are inputs. Change them and every sheet updates. The only other typed inputs are the drop-downs and the scenario tables on Scenarios.")
     ctx.back_link(ws)
     ws.set_column(0, 0, 50)
     ws.set_column(1, 1, 14)

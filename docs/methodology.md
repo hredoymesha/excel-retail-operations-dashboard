@@ -56,7 +56,7 @@ The seven effects add up exactly to the change in contribution margin. A SKU tha
 - Seasonal index: for each complete calendar year in the training window, each month divided by the year's average; averaged by calendar month.
 - Seasonal index forecast for month h ahead = L x g^((h + 5.5)/12) x index. L is the average of the last 12 months, g is L divided by the average of the 12 months before, and 5.5 is half of 11, the distance from the middle of the window to its end.
 - Test: hold back the last M months, forecast them from the data before, and score with WAPE = sum of absolute errors / sum of actuals. MAPE is also shown. Choose the lowest WAPE per category.
-- Band: the final index, applied to the complete years, leaves a spread of monthly ratios. The band is the forecast x (1 +/- z x that spread). It leaves out the uncertainty in L and g, so it is narrow.
+- Band: the final index, applied to the complete years, leaves a spread of monthly ratios. The band is the forecast x (1 +/- z x that spread). It leaves out the uncertainty in L and g, so it is narrow. The same band factor is used whichever method was picked, so for seasonal naive and the moving average it is not that method's own error.
 
 ## Scenarios
 
@@ -91,4 +91,4 @@ The seven effects add up exactly to the change in contribution margin. A SKU tha
 
 ## Checks
 
-The Checks sheet compares totals with the CSV files, adds the same figures up in a second way, tests that the bridge closes, that no stock is negative and that no formula returns an error. The error test leaves out the chart helper range on `Forecast`, where a missing value (`#N/A`) is deliberate so that a line chart skips it.
+The Checks sheet compares totals with the CSV files, adds the same figures up in a second way, tests that the bridge closes, that no stock is negative and that no formula returns an error. The error test leaves out the chart helper range on `Forecast`, where a missing value (`#N/A`) is deliberate so that a line chart skips it. It also lets `#N/A` pass on `Calc_Dashboard`, where it marks an empty month or list place for the same reason.

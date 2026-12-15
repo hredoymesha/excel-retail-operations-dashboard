@@ -41,7 +41,7 @@ Apparel returns 12.6% of units and office goods 2.0%. Returns cost 139,089 euros
 
 `tools/generate_data.py` makes the data from a seed: 42 SKUs in 6 categories, 5 regions, 4 channels and 4,000 customers, with seasonality, promotions, returns, supplier delays and stock-outs. It also writes a deliberately messy sales export (duplicates, missing values, wrong dates) to `data/raw/`, and `tools/clean_data.py` repairs it and logs every change.
 
-`tools/build_workbook.py` writes the workbook with XlsxWriter. The calculations are live formulas over Excel tables, with named ranges, drop-downs, conditional formats and charts, and every input sits on the Assumptions sheet. The PivotTable and the Power Query sheet were added by hand in Excel afterwards.
+`tools/build_workbook.py` writes the workbook with XlsxWriter. The calculations are live formulas over Excel tables, with named ranges, drop-downs, conditional formats and charts, and the inputs sit on the Assumptions sheet, apart from the drop-downs and the scenario tables on `Scenarios`. The PivotTable and the Power Query sheet were added by hand in Excel afterwards.
 
 For checking, the Checks sheet runs 42 tests against the CSV files and against itself. `tools/verify_workbook.py` recalculates the workbook in LibreOffice and compares 1,415 figures with pandas. The pytest suite is in `tests/`.
 

@@ -36,7 +36,7 @@ def build_checks(ctx: Ctx) -> None:
     last_err = {
         "Dashboard": "$A$1:$N$62", "Profit_Margin": "$A$1:$AG$130", "Products": "$A$1:$P$70", "Inventory": "$A$1:$AA$80",
         "Forecast": f"$A$1:$AD${fc['R_CH']-1}", "Scenarios": "$A$1:$X$150", "Customers": "$A$1:$AA$110", "Promotions": "$A$1:$U$120",
-        "Returns": "$A$1:$M$80", "Calc_Dashboard": "$A$1:$O$130", "Calc_Sku": "$A$1:$V$50", "Calc_SkuMonth": "$A$1:$AN$140",
+        "Returns": "$A$1:$M$80", "Calc_Dashboard": "$A$1:$O$130", "Calc_Sku": "$A$1:$V$50", "Calc_SkuMonth": "$A$1:$AN$200",
         "Calc_Customers": f"$A$1:$J${4 + len(ctx.data['customers']) + 1}",
     }
     rows = [
@@ -72,7 +72,9 @@ def build_checks(ctx: Ctx) -> None:
         ("Refunds by category add up to total refunds", f"={r['ret_refund_total']}", "=SUM(m_refund_amount)", EUR, "eq", ""),
     ]
     for sheet, rng in last_err.items():
-        rows.append((f"No formula errors on {sheet}", f"=SUMPRODUCT(--ISERR({sheet}!{rng}))", "=0", INT, "eq", ""))
+        # Calc_Dashboard uses #N/A on purpose so that charts skip an empty month or list position
+        test = "ISERR" if sheet == "Calc_Dashboard" else "ISERROR"
+        rows.append((f"No formula errors on {sheet}", f"=SUMPRODUCT(--{test}({sheet}!{rng}))", "=0", INT, "eq", ""))
     first = 6
     for i, (label, wbf, exp, num, mode, note) in enumerate(rows):
         rr = first + i
@@ -118,7 +120,7 @@ DESC = {
         ("Promotions", "Lift against a baseline, margin dilution and break-even uplift for every promotion."),
         ("Returns", "Return rates by category and SKU, cost of returns and the top problem SKUs."),
         ("Checks", "Reconciliations with the CSV files and internal consistency tests, each with a pass or fail."),
-        ("Assumptions", "Every input in one place. Change a blue cell and the workbook updates."),
+        ("Assumptions", "The assumptions in one place. Change a blue cell and the workbook updates."),
         ("Notes", "Methodology, assumptions, data dictionary and change log."),
         ("Calc_SkuMonth", "Working sheet: monthly units by SKU."),
         ("Calc_Sku", "Working sheet: SKU measures for ABC, XYZ and stock rules."),

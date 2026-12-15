@@ -18,6 +18,9 @@
 - The note under the RFM segments and a few cut-off names and labels now show in full, more revenue headings and chart legends say before returns, and two Inventory column headings now say what they add up.
 - The Start_Here and Assumptions sheets now describe that holding cost as covering overstock and obsolete stock.
 - Version 2 was built in November 2026, and the repository was set up again in December 2026.
+- The margin bridge chart was empty as soon as a region, channel or category was picked, because its axis started at 300,000. It now shows the changes from zero and works for every selection.
+- The error checks now also catch `#N/A`, and the one on `Calc_SkuMonth` covers the whole sheet.
+- Corrected some statements in the walkthrough, the README and two sheets: what to look at on the marketplace and in the margin bridge, the Black Friday figures, the discontinued product among the AX SKUs, the data used for reordering, and which cells are typed inputs.
 
 ## 2.0, November 2026
 

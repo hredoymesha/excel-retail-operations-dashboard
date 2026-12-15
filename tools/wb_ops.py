@@ -56,6 +56,45 @@ def waterfall(ctx: Ctx, ws, sheet: str, top: int, left: int, rows: list[tuple[st
     return first, last
 
 
+def bridge_chart(ctx: Ctx, ws, sheet: str, top: int, rows: list[tuple[str, str]], chart_at: tuple[int, int]):
+    """Waterfall of the changes that stays readable when a step goes below zero.
+
+    Each bar is split into its parts above and below zero, so plain stacked columns can draw it
+    in Excel and LibreOffice. The axis is left automatic: a fixed minimum hid the whole chart for
+    any filtered selection.
+    """
+    ws.write_row(top, 0, ["Step", "Change", "From", "To", "Base", "Adds above 0", "Adds below 0", "Takes above 0", "Takes below 0"], ctx.head())
+    for i, (label, f) in enumerate(rows):
+        r = top + 1 + i
+        x = r + 1
+        total = i == len(rows) - 1
+        ws.write(r, 0, label, ctx.cell(bold=total))
+        ws.write_formula(r, 1, f, ctx.cell(EUR, bold=total))
+        ws.write_formula(r, 2, "=0" if i == 0 or total else f"=D{x-1}", ctx.cell(EUR))
+        ws.write_formula(r, 3, f"=C{x}+B{x}", ctx.cell(EUR))
+        above = f"(MAX(C{x},D{x},0)-MAX(MIN(C{x},D{x}),0))"
+        below = f"(MIN(C{x},D{x},0)-MIN(MAX(C{x},D{x}),0))"
+        ws.write_formula(r, 4, f"=MAX(MIN(C{x},D{x}),0)+MIN(MAX(C{x},D{x}),0)", ctx.cell(EUR))
+        ws.write_formula(r, 5, f"=IF(B{x}>=0,{above},0)", ctx.cell(EUR))
+        ws.write_formula(r, 6, f"=IF(B{x}>=0,{below},0)", ctx.cell(EUR))
+        ws.write_formula(r, 7, f"=IF(B{x}<0,{above},0)", ctx.cell(EUR))
+        ws.write_formula(r, 8, f"=IF(B{x}<0,{below},0)", ctx.cell(EUR))
+    first, last = top + 2, top + 1 + len(rows)
+    ch = ctx.wb.add_chart({"type": "column", "subtype": "stacked"})
+    for col, fill in zip("EFGHI", [None, PAL["teal"], PAL["teal"], PAL["amber"], PAL["amber"]]):
+        ch.add_series({"name": f"='{sheet}'!${col}${top+1}", "categories": f"='{sheet}'!$A${first}:$A${last}",
+                       "values": f"='{sheet}'!${col}${first}:${col}${last}", "gap": 40,
+                       "fill": {"none": True} if fill is None else {"color": fill}, "border": {"none": True}})
+    ch.set_title({"name": "What changed contribution margin (teal adds, amber takes away)",
+                  "name_font": {"size": 11, "bold": True, "color": PAL["navy"]}})
+    ch.set_legend({"none": True})
+    ch.set_y_axis({"num_format": "#,##0", "major_gridlines": {"visible": True, "line": {"color": "#E3E8EE"}}, "num_font": {"size": 9}})
+    ch.set_x_axis({"num_font": {"size": 8, "rotation": -35}, "label_position": "low"})
+    ch.set_chartarea({"border": {"color": PAL["line"]}})
+    ch.set_size({"width": 700, "height": 340})
+    ws.insert_chart(chart_at[0], chart_at[1], ch)
+
+
 def build_profit(ctx: Ctx) -> None:
     ws = ctx.ws["Profit_Margin"]
     ctx.banner(ws, "Profit and margin", 14, "Contribution margin after discounts, returns, shipping and payment fees. Follows the Dashboard drop-downs.")
@@ -204,8 +243,9 @@ def build_profit(ctx: Ctx) -> None:
     ctx.refs["bridge_cm_work"] = absref("Profit_Margin", lr, 32)
     ws.merge_range(s0 + 11, 0, s0 + 11, 4, "Volume + mix = change in units valued at last year's margin per SKU. The other lines are changes in price, discount, cost, fee and return rates per unit, valued at this year's units.", ctx.note())
     ws.set_row(s0 + 11, 40)
-    bw = [(label.split(" (")[0] if i not in (0, 8) else ("Year before" if i == 0 else "Reference year"), f"=B{s0+2+i}", i in (0, 8)) for i, (label, f, t) in enumerate(steps)]
-    waterfall(ctx, ws, "Profit_Margin", s0 + 13, 0, bw, "Contribution margin bridge (axis starts at 300,000)", (b0, 6), (700, 340), y_min=300000)
+    bw = [(label.split(" (")[0], f"=B{s0+2+i}") for i, (label, f, t) in enumerate(steps) if not t]
+    bw.append(("Total change", f"=B{s0+10}-B{s0+2}"))
+    bridge_chart(ctx, ws, "Profit_Margin", s0 + 13, bw, (b0, 6))
     ws.freeze_panes(3, 1)
 
 
@@ -244,7 +284,7 @@ def build_products(ctx: Ctx) -> None:
     ctx.refs["abc_share_total"] = absref("Products", 9, 9)
     ws.conditional_format(6, 3, 8, 5, {"type": "2_color_scale", "min_color": "#FFFFFF", "max_color": PAL["sky"]})
     ws.conditional_format(6, 9, 8, 11, {"type": "2_color_scale", "min_color": "#FFFFFF", "max_color": PAL["sky"]})
-    ws.merge_range(3, 13, 9, 15, "A: first 80% of revenue. X: monthly CV up to 0.40. AX items are big and steady: keep them in stock. CZ items are small and erratic: hold little.",
+    ws.merge_range(3, 13, 9, 15, "A: first 80% of revenue. X: monthly CV up to 0.40. AX items are big and steady: keep them in stock unless discontinued. CZ items are small and erratic: hold little.",
                    ctx.fmt(text_wrap=True, font_size=9, font_color=PAL["slate"], valign="top", italic=True))
 
     T0 = 12

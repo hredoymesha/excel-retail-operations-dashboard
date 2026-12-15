@@ -116,3 +116,32 @@ def test_the_workbook_headings_say_what_they_show():
     names = [series for chart in (1, 4, 7, 10, 11) for series in series_names(chart)]
     book.close()
     assert all("before returns" in name for name in names if "evenue" in name), names
+
+
+def test_walkthrough_marketplace_costs_and_promotion_figures_match_the_data():
+    text = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
+    sales = pd.read_csv(ROOT / "data" / "sales_lines.csv")
+    market = sales[sales.channel == "Marketplace"]
+    for name, column in [("commission", "platform_fee"), ("shipping", "shipping_cost")]:
+        assert f"{name} ({market[column].sum() / market.net_revenue.sum():.1%}" in text
+    promos = output("promotions.csv")
+    friday = promos[promos.campaign.str.contains("Black")]
+    by_year = friday.groupby(friday.start_date.str[:4]).incr_gp.sum()
+    assert f"lost {-by_year['2024']:,.0f} euros in 2024 and made {by_year['2025']:,.0f} euros in 2025" in text
+    by_category = output("margin_bridge_by_category.csv").set_index("category")
+    gains = [by_category.price[c] for c in ["Apparel", "Home & Kitchen", "Sports & Outdoor"]]
+    assert all(by_category.price[c] > -by_category.cost[c] for c in ["Apparel", "Home & Kitchen", "Sports & Outdoor"])
+    assert "added more ({:,.0f}, {:,.0f} and {:,.0f} euros)".format(*gains) in text
+
+
+def test_the_bridge_chart_axis_is_not_fixed_and_checks_catch_missing_values():
+    book_path = ROOT / "Excel_Retail_Operations_Dashboard_v2.xlsx"
+    with zipfile.ZipFile(book_path) as parts:
+        chart = parts.read("xl/charts/chart6.xml").decode("utf-8")
+    assert "What changed contribution margin" in chart and "<c:min " not in chart
+    assert "upDownBars" not in chart      # LibreOffice draws nothing for those on a line chart
+    book = openpyxl.load_workbook(book_path, read_only=True)
+    checks = [c for row in book["Checks"].iter_rows(min_col=3, max_col=3, values_only=True) for c in row if c and "--ISERR" in c]
+    book.close()
+    assert len(checks) == 13
+    assert [c for c in checks if "ISERR(" in c] == [c for c in checks if "Calc_Dashboard!" in c]
