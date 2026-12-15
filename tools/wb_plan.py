@@ -244,7 +244,7 @@ SCN = [
 
 def build_scenarios(ctx: Ctx) -> None:
     ws = ctx.ws["Scenarios"]
-    ctx.banner(ws, "Scenarios and sensitivity", 14, "Pick a scenario. Revenue, margin and stock-out risk are recomputed from the last twelve months and the current stock position.")
+    ctx.banner(ws, "Scenarios and sensitivity", 14, "Pick a scenario. Revenue, margin and stock-out risk are recomputed from the last twelve months and the current stock position. The risk counts stock on order even if it arrives late.")
     ctx.back_link(ws)
     ws.set_column(0, 0, 30)
     ws.set_column(1, 1, 28)

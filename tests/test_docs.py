@@ -1,5 +1,6 @@
 import re
 import zipfile
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import openpyxl
@@ -145,3 +146,22 @@ def test_the_bridge_chart_axis_is_not_fixed_and_checks_catch_missing_values():
     book.close()
     assert len(checks) == 13
     assert [c for c in checks if "ISERR(" in c] == [c for c in checks if "Calc_Dashboard!" in c]
+
+
+def test_walkthrough_rounds_the_category_cost_drag_half_up():
+    text = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
+    cost = output("margin_bridge_by_category.csv").set_index("category").cost
+    drag = [int(Decimal(str(-cost[c])).quantize(Decimal(1), ROUND_HALF_UP)) for c in ["Apparel", "Home & Kitchen", "Sports & Outdoor"]]
+    assert "({:,}, {:,} and {:,} euros)".format(*drag) in text
+
+
+def test_workbook_version_matches_the_changelog_and_no_earlier_year_shows_na():
+    version = re.search(r"^## (\d+\.\d+),", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M).group(1)
+    book_path = ROOT / "Excel_Retail_Operations_Dashboard_v2.xlsx"
+    formulas = openpyxl.load_workbook(book_path, read_only=True)
+    assert formulas["Start_Here"]["C8"].value.startswith(version)
+    assert formulas["Notes"]["B32"].value == version
+    cells = [formulas["Profit_Margin"][f"{column}{row}"].value for column in "DE" for row in range(7, 19)]
+    assert all(c.startswith("=IF(has_prior=1,") for c in cells)
+    assert "stock on order" in formulas["Assumptions"]["C21"].value.lower()
+    formulas.close()

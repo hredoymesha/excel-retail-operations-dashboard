@@ -21,6 +21,10 @@
 - The margin bridge chart was empty as soon as a region, channel or category was picked, because its axis started at 300,000. It now shows the changes from zero and works for every selection.
 - The error checks now also catch `#N/A`, and the one on `Calc_SkuMonth` covers the whole sheet.
 - Corrected some statements in the walkthrough, the README and two sheets: what to look at on the marketplace and in the margin bridge, the Black Friday figures, the discontinued product among the AX SKUs, the data used for reordering, and which cells are typed inputs.
+- The walkthrough gave 2,417 euros for a cost effect of exactly 2,417.5, which rounds to 2,418.
+- When there is no earlier year, the profit and loss table now shows n/a instead of zero and the full amount as the change.
+- The Assumptions and Scenarios sheets now say that the stock-out risk counts stock on order whenever it arrives.
+- The Start_Here and Notes sheets now name version 2.1.
 
 ## 2.0, November 2026
 

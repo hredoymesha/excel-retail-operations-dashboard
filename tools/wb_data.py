@@ -76,7 +76,7 @@ ASSUMPTIONS = [
     ("xyz_x", "XYZ: class X up to CV", 0.40, DEC2, "Coefficient of variation of monthly demand. Low means steady."),
     ("xyz_y", "XYZ: class Y up to CV", 0.70, DEC2, "Above this is Z (erratic)."),
     ("over_days", "Overstock when days of cover exceed", 120, INT, "Days of stock on hand at the recent demand rate."),
-    ("risk_cut", "Stock-out risk flagged above", 0.25, PCT0, "Probability of running out before the next delivery in the scenario sheet."),
+    ("risk_cut", "Stock-out risk flagged above", 0.25, PCT0, "Chance of running out on the Scenarios sheet. Stock on order counts, whenever it arrives."),
     ("holdout", "Forecast hold-out (months)", 3, INT, "Last months kept back to test each method. Between 1 and 6."),
     ("ma_months", "Moving average length (months)", 3, INT, "Used by the moving average benchmark."),
     ("band_conf", "Forecast band confidence", 0.90, PCT0, "Width of the band around the forecast."),

@@ -64,7 +64,7 @@ The seven effects add up exactly to the change in contribution margin. A SKU tha
 - Price factor = (1 + price change) x (1 - promotion discount x share of year on promotion).
 - Units = base units x (1 + demand shock) x price factor ^ (-elasticity). Revenue = units x average price x price factor. Cost = units x average unit cost.
 - Elasticity by category = average over promotions of ln(1 + lift) / -ln(1 - discount), unless overridden. Promotions cluster in busy months, so this is overstated.
-- Stock-out risk per SKU = 1 - NORM.S.DIST((stock position - mean demand over the protection period) / SD, TRUE). The protection period includes the supplier delay. Mean demand and SD use the scenario's demand multiplier. The portfolio figure is weighted by revenue over active SKUs.
+- Stock-out risk per SKU = 1 - NORM.S.DIST((stock position - mean demand over the protection period) / SD, TRUE). The protection period includes the supplier delay. Mean demand and SD use the scenario's demand multiplier. The portfolio figure is weighted by revenue over active SKUs. The stock position includes stock on order whatever its arrival date, so a late order makes the risk look lower than it is.
 - Sensitivity grid: gross profit for a price change and a demand shock, with one formula per cell.
 
 ## Customers

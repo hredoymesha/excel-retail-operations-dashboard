@@ -154,7 +154,7 @@ def build_start(ctx: Ctx) -> None:
         ("How to use it", "Start on the Dashboard and try the yellow drop-downs. The sheet map below says what is where. Change the yellow input cells on Assumptions or Scenarios and watch the numbers move. Checks tells you whether everything still adds up."),
         ("Excel versions", "Works in Excel 2010 or later and needs nothing from Microsoft 365. LibreOffice opens it too. It has only been tried in desktop Excel on Windows and in LibreOffice."),
         ("Calculation", "Every number is a formula over the Data_ sheets. The first open can take a few seconds. If nothing updates, press F9, because Excel may be on manual calculation."),
-        ("Version", f"2.0, built {dt.date.today():%d %B %Y}. Version 1 is in the v1 folder."),
+        ("Version", f"2.1, updated {dt.date.today():%B %Y}. Version 1 is in the v1 folder."),
     ]
     r = 3
     for k, v in rows:
@@ -258,6 +258,7 @@ def build_notes(ctx: Ctx) -> None:
     item("Full dictionary", "The CSV files and every column are described in docs/data-dictionary.md in the project folder.")
     r += 1
     section("Change log")
+    item("2.1", "Fixed a margin bridge chart that went empty under a filter, error checks that missed #N/A, the profit and loss columns when there is no earlier year, and some statements. The full list is in CHANGELOG.md.")
     item("2.0", "New data set (three years, 42 SKUs, 6 categories, 5 regions, 4 channels, 4,000 customers) with promotions, returns, stock-outs and supplier delays. New workbook with selectors, contribution margin, a margin bridge, ABC-XYZ, reorder points, a tested forecast, scenarios, RFM and cohorts, promotion lift, returns and a Checks sheet. A Python version of the calculations backs it up. The PivotTable and Power Query sheets were added by hand afterwards.")
     item("Corrections to 1.0", "Version 1 worked out the ABC cumulative share in product-code order instead of revenue order, so some SKUs were in the wrong class. Its month labels disagreed with the order dates on some rows. Its dashboard text about margin pressure was typed in and the data did not support it: monthly gross margin moved less than half a point, and that drift came from the product mix. Its reorder rule could never fire because the reorder points sat below demand over the lead time. Its forecast included the month being forecast in its own average. CHANGELOG.md has the figures.")
     ws.set_landscape()

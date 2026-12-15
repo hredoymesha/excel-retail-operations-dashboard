@@ -130,19 +130,20 @@ def build_profit(ctx: Ctx) -> None:
         r = 6 + i
         rowof[key] = r
         src = k[key] + 1
+        prior = ctx.cell(EUR, bold=bold, bg_color=PAL["light"] if bold else PAL["white"], align="right")
         fm = ctx.cell(EUR, bold=bold, bg_color=PAL["light"] if bold else PAL["white"])
         ws.write(r, 0, label, ctx.cell(bold=bold, bg_color=PAL["light"] if bold else PAL["white"]))
         sg = "" if sign == 1 else "-"
         ws.write_formula(r, 1, f"={sg}{cd}!$B${src}", fm)
         ws.write_formula(r, 2, f"=IFERROR(B{r+1}/B${rowof.get('net_revenue', 8) + 1},0)", ctx.cell(PCT, bold=bold, bg_color=PAL["light"] if bold else PAL["white"]))
-        ws.write_formula(r, 3, f"={sg}{cd}!$C${src}", fm)
-        ws.write_formula(r, 4, f"=B{r+1}-D{r+1}", fm)
+        ws.write_formula(r, 3, f'=IF(has_prior=1,{sg}{cd}!$C${src},"n/a")', prior)
+        ws.write_formula(r, 4, f'=IF(has_prior=1,B{r+1}-D{r+1},"n/a")', prior)
     ctx.pl_rows = rowof
     ctx.refs["pl_cm"] = absref("Profit_Margin", rowof["contribution"], 1)
     ctx.refs["pl_net"] = absref("Profit_Margin", rowof["net_revenue"], 1)
     ctx.refs["pl_gp"] = absref("Profit_Margin", rowof["gross_profit"], 1)
     r = 6 + len(items) + 1
-    ws.merge_range(r, 0, r, 4, "Reading it: costs are negative. A year earlier is zero when All years is selected or when no earlier year exists.", ctx.fmt(italic=True, font_color=PAL["slate"]))
+    ws.merge_range(r, 0, r, 4, "Reading it: costs are negative. A year earlier and Change show n/a when All years is selected or when no earlier year exists.", ctx.fmt(italic=True, font_color=PAL["slate"]))
 
     pl = lambda key: f"B{rowof[key]+1}"
     wf = [("List value", f"={pl('list_value')}", True), ("Discounts", f"={pl('discount_value')}", False),
