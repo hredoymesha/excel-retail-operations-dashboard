@@ -4,7 +4,7 @@
 
 - XYZ classes now count only the whole months in which a SKU was on sale. Launches and discontinuations had looked like erratic demand. Three SKUs change class: `SKU-2004` is CX (was CZ), `SKU-2013` is CY (was CZ) and `SKU-2007` is AX (was AY).
 - The limits of the results are written down in the README.
-- Version 1 is labelled as archived, and its unsupported note on the dashboard is gone.
+- Version 1 is labelled as superseded by version 2, and its unsupported note on the dashboard is gone.
 - Every input on the Assumptions sheet now rejects values outside its range. Pasting over a cell still gets past this.
 - Removed the crowded value axis from the top five products chart.
 - `tools/build_workbook.py` now writes to its own file name and no longer overwrites the shipped workbook.
@@ -25,6 +25,7 @@
 - When there is no earlier year, the profit and loss table now shows n/a instead of zero and the full amount as the change.
 - The Assumptions and Scenarios sheets now say that the stock-out risk counts stock on order whenever it arrives.
 - The Start_Here and Notes sheets now name version 2.1.
+- The Inventory sheet now says that for obsolete SKUs only the units above the reorder point plus one order quantity are in the holding cost, and the walkthrough's marketplace returns figure has a test.
 
 ## 2.0, November 2026
 
