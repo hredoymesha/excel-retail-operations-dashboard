@@ -165,3 +165,14 @@ def test_workbook_version_matches_the_changelog_and_no_earlier_year_shows_na():
     assert all(c.startswith("=IF(has_prior=1,") for c in cells)
     assert "stock on order" in formulas["Assumptions"]["C21"].value.lower()
     formulas.close()
+
+
+def test_walkthrough_marketplace_returns_cost_share():
+    text = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
+    sales = pd.read_csv(ROOT / "data" / "sales_lines.csv")
+    returns = pd.read_csv(ROOT / "data" / "returns.csv")
+    lines = returns.merge(sales[["order_id", "line_no", "channel", "unit_cost"]], on=["order_id", "line_no"])
+    lines = lines[lines.channel == "Marketplace"]
+    cost = lines.refund_amount.sum() - (lines.restocked * lines.return_qty * lines.unit_cost).sum() + lines.return_shipping_cost.sum()
+    market = sales[sales.channel == "Marketplace"]
+    assert f"returns ({cost / market.net_revenue.sum():.1%}" in text

@@ -432,6 +432,7 @@ def build_inventory(ctx: Ctx) -> None:
         ws.merge_range(5 + i, 3, 5 + i, 5, lab, ctx.cell())
         ws.write_formula(5 + i, 6, fm, ctx.cell(num) if num else ctx.cell(align="right"))
     ctx.refs["inv_value"] = absref("Inventory", 5, 6)
+    ws.merge_range(10, 3, 11, 9, "For obsolete SKUs only the units above the reorder point plus one order quantity are counted.", ctx.fmt(italic=True, font_color=PAL["slate"], text_wrap=True, valign="top"))
 
     # reorder list
     L0 = 15
